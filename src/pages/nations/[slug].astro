@@ -1,0 +1,212 @@
+---
+// 各族分頁：人口、名字的來歷、住在哪裡。所有數字都由 data/ 裡的統計算出。
+import Base from '../../layouts/Base.astro';
+import Frame from '../../components/Frame.astro';
+import Header from '../../components/Header.astro';
+import NationMap from '../../components/NationMap.astro';
+import { nationPages, statsFor, type NationPage } from '../../data/nationPages';
+
+export function getStaticPaths() {
+  return nationPages.map((n, i) => ({ params: { slug: n.slug }, props: { n, i } }));
+}
+interface Props { n: NationPage; i: number }
+const { n, i } = Astro.props;
+const s = statsFor(n);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const url = (slug: string) => `${base}/nations/${slug}/`;
+const fmt = (v: number) => v.toLocaleString('en-US');
+const pad = (v: number) => String(v).padStart(2, '0');
+const prev = nationPages[(i - 1 + nationPages.length) % nationPages.length];
+const next = nationPages[(i + 1) % nationPages.length];
+const siblings = n.from ? nationPages.filter((x) => x.from === n.from && x.slug !== n.slug) : [];
+const parent = n.from ? nationPages.find((x) => x.name === n.from) : undefined;
+const original = !n.since;
+const values = s ? Object.fromEntries(s.counties.map((c) => [c.name, c.pct])) : {};
+const top5 = s ? s.counties.slice(0, 5) : [];
+const zhDate = (d: string) => { const [y, m, dd] = d.split('.').map(Number); return `${y}年${m}月${dd}日`; };
+const per10k = s ? Math.round(s.ofAll * 100) : 0;
+---
+<Base title={`${n.name} ${n.latin}｜還我名字`} description={`${n.name}的人口、正名歷程與縣市分布。資料：內政部統計處，2025年底。`}>
+  <Frame />
+  <Header home={home} />
+  <main>
+    <section class="band dark hero">
+      <div class="wrap">
+        <p class="kicker label">nation {pad(i + 1)} / {nationPages.length}</p>
+        <p class="latin stripe">{n.latin}</p>
+        <h1 class="giant">{n.name}</h1>
+        {s ? (
+          <div class="stats">
+            <div><span class="label">population 2025</span><b class="num" data-count={s.y114} data-comma>{fmt(s.y114)}</b><p>2025年底戶籍人口</p></div>
+            <div><span class="label">share</span><b class="num">{s.ofAll.toFixed(1)}%</b><p>占全體原住民</p></div>
+            <div><span class="label">rank</span><b class="num">{s.rank}<small> / 16</small></b><p>各族人口排名</p></div>
+            <div><span class="label">five years</span><b class="num">{s.growth > 0 ? '+' : ''}{s.growth.toFixed(1)}%</b><p>2021年底 {fmt(s.y110)} 人 → 2025年底</p></div>
+          </div>
+        ) : (
+          <div class="stats">
+            <div><span class="label">recognised</span><b class="num">2026.7.30</b><p>行政院核定為第17族</p></div>
+            <div><span class="label">applied</span><b class="num" data-count="12178" data-comma>12,178</b><p>申請登載民族成員名冊（至2026年9月底）</p></div>
+            <div><span class="label">registered</span><b class="num" data-count="1336" data-comma>1,336</b><p>已完成身分登記（至2026年9月底）</p></div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="band story">
+      <div class="wrap grid">
+        <div>
+          <p class="kicker label">名字的來歷 — the name</p>
+          {original && (
+            <>
+              <h2 class="giant rv">九族之一</h2>
+              <p class="lede rv">1994年「山胞」正名為「原住民」時，{n.name}已是政府認定的九族之一。這九族的分類，沿用自日治時期人類學者的研究；後來又有8個民族，從這九族底下或平埔族群中，爭取到自己的名字。</p>
+            </>
+          )}
+          {n.from && (
+            <>
+              <h2 class="giant rv">從{n.from}<br />獨立出來</h2>
+              <p class="lede rv">{zhDate(n.since!)}，行政院核定{n.name}為臺灣原住民族的一族。在這之前，{n.name}一直被歸在{n.from}底下。</p>
+              {siblings.length > 0 && <p class="lede rv">同樣從{n.from}底下獨立出來的，還有{siblings.map((x) => x.name).join('、')}。</p>}
+            </>
+          )}
+          {n.slug === 'siraya' && (
+            <>
+              <h2 class="giant rv">第一個被認定的<br />平埔族群</h2>
+              <p class="lede rv">2022年，憲法法庭111年憲判字第17號判決：《原住民身分法》只承認山地、平地原住民，違憲。2025年10月《平埔原住民族群身分法》公布施行後，西拉雅族在2026年7月30日由行政院核定，成為第17族，也是第一個依這部法律完成認定的平埔族群。</p>
+              <p class="lede rv">取得身分後，政治參與、社會福利等權益，依法還要在3年內修法補上。</p>
+            </>
+          )}
+          {n.slug === 'tao' && <p class="lede rv">雅美族也稱達悟族（Tao）；戶籍統計寫作「雅美族」。</p>}
+        </div>
+
+        <ol class="steps rv">
+          <li><time class="num">1994</time><p>憲法增修條文：「山胞」改為「原住民」，政府認定九族</p></li>
+          {n.since && <li class="me"><time class="num">{n.since}</time><p>{n.name}獲政府認定{n.from ? `，不再歸在${n.from}底下` : ''}</p></li>}
+          <li><time class="num">2026</time><p>政府認定的原住民族達到17族</p></li>
+        </ol>
+      </div>
+
+      {s && (
+        <div class="wrap hundred rv">
+          <span class="label">if there were 100 · 如果原住民只有100個人</span>
+          <div class="row">
+            {Array.from({ length: 100 }, (_, k) => <i class:list={{ on: k < s.of100 }} aria-hidden="true"></i>)}
+          </div>
+          <p>{s.of100 > 0
+            ? `${n.name}是其中的 ${s.of100} 個。`
+            : `${n.name}連1個人都不到：每1萬名原住民裡，大約有 ${per10k} 位是${n.name}。人數很少，名字一樣是自己的。`}</p>
+        </div>
+      )}
+    </section>
+
+    {s ? (
+      <section class="band dark where">
+        <div class="wrap grid">
+          <div>
+            <p class="kicker label">住在哪裡 — where</p>
+            <h2 class="giant rv">{s.counties[0].name}<br /><span class="num">{s.counties[0].pct.toFixed(1)}%</span></h2>
+            <p class="lede rv">{n.name}族人設籍最多的是{s.counties[0].name}，其次是{s.counties[1].name}、{s.counties[2].name}。全臺22個縣市裡，有 {s.present} 個縣市有{n.name}族人；{s.six.toFixed(1)}% 住在六都。</p>
+            <ol class="bars rv">
+              {top5.map((c) => (
+                <li><span>{c.name}</span><span class="bar"><i style={`--w:${(c.pct / top5[0].pct) * 100}%`}></i></span><b class="num">{fmt(c.n)}</b></li>
+              ))}
+            </ol>
+            <p class="src label zh">線越粗，代表該族人設籍在這個縣市的比例越高。資料：內政部統計處，2025年底。</p>
+          </div>
+          <figure class="map rv">
+            <NationMap values={values} label={`${n.name}族人在各縣市的分布`} />
+          </figure>
+        </div>
+      </section>
+    ) : (
+      <section class="band dark where">
+        <div class="wrap">
+          <p class="kicker label">住在哪裡 — where</p>
+          <p class="lede">西拉雅族2026年才核定，不在2025年底的戶籍統計裡，這裡還沒有縣市分布可以畫。</p>
+        </div>
+      </section>
+    )}
+
+    <section class="band others">
+      <div class="wrap">
+        <div class="pager">
+          <a href={url(prev.slug)} class="pg"><span class="label">← prev</span><b>{prev.name}</b></a>
+          <a href={home + '#nations'} class="ring">回到正文</a>
+          <a href={url(next.slug)} class="pg nx"><span class="label">next →</span><b>{next.name}</b></a>
+        </div>
+        <p class="kicker label">all 17 nations</p>
+        <ul class="all">
+          {nationPages.map((x) => (
+            <li><a href={url(x.slug)} class:list={{ cur: x.slug === n.slug }} aria-current={x.slug === n.slug ? 'page' : undefined}><span class="label">{x.latin}</span><b>{x.name}</b></a></li>
+          ))}
+        </ul>
+        {parent && <p class="note">{n.name}原本被歸在 <a href={url(parent.slug)}>{parent.name}</a> 底下。</p>}
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>資料：內政部統計處〈115年第8週內政統計通報〉；內政部國土測繪中心〈直轄市、縣市界線〉；認定日期與西拉雅族登記人數見<a href={home + '#sources'}>正文資料來源</a>。</span>
+      <a href={home} class="label">back to main ↑</a>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .hero { padding-top: clamp(120px, 16vh, 180px); }
+  .latin { --c: var(--khaki); font: 700 clamp(56px, 13vw, 210px)/.95 'Syncopate', var(--sans); letter-spacing: -.02em; margin: 0; white-space: nowrap; overflow: hidden; text-transform: uppercase; }
+  .hero h1 { margin: 18px 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(48px, 6vw, 80px); }
+  .stats div { border-top: var(--hair); padding-top: 14px; }
+  .stats .label { opacity: .65; }
+  .stats b { display: block; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.1; font-weight: 400; margin-top: 4px; }
+  .stats small { font-size: .4em; }
+  .stats p { margin: 6px 0 0; font-size: 14px; color: var(--pale); }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
+  .story .giant { margin-bottom: 24px; }
+  .steps { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--ink); }
+  .steps li { position: relative; padding: 0 0 30px 26px; }
+  .steps li::before { content: ""; position: absolute; left: -6px; top: 10px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--ink); background: var(--khaki); }
+  .steps li.me::before { background: var(--ink); }
+  .steps time { font-size: 34px; line-height: 1.1; }
+  .steps p { margin: 4px 0 0; color: #3b352f; }
+  .hundred { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--ink); padding-top: 18px; }
+  .hundred .label { opacity: .6; }
+  .row { display: grid; grid-template-columns: repeat(20, 1fr); gap: 6px; margin: 18px 0; max-width: 760px; }
+  .row i { aspect-ratio: 1 / 2.2; border: 1px solid rgba(44, 40, 36, .35); border-radius: 999px 999px 2px 2px; }
+  .row i.on { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px); border-color: var(--ink); }
+  .hundred p { margin: 0; font-size: 17px; }
+
+  .where .giant .num { font-weight: 400; }
+  .bars { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+  .bars li { display: grid; grid-template-columns: 5em minmax(0, 1fr) 5.5em; gap: 12px; align-items: center; }
+  .bar i { display: block; height: 12px; width: var(--w); background: repeating-linear-gradient(90deg, var(--khaki) 0 2px, transparent 2px 4px); }
+  .bars b { font-weight: 500; font-size: 17px; text-align: right; }
+  .src { margin-top: 20px; opacity: .6; }
+  .map { margin: 0; }
+
+  .pager { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; margin-bottom: clamp(48px, 6vw, 80px); }
+  .pg { text-decoration: none; display: flex; flex-direction: column; gap: 4px; }
+  .pg b { font: 600 clamp(24px, 3vw, 40px)/1.2 var(--zh); }
+  .pg.nx { text-align: right; align-items: flex-end; }
+  .all { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .all a { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid rgba(44, 40, 36, .4); text-decoration: none; transition: background .25s, color .25s; }
+  .all a:hover, .all a.cur { background: var(--ink); color: var(--khaki); border-color: var(--ink); }
+  .all .label { opacity: .7; font-size: 10px; }
+  .all b { font: 600 17px var(--zh); }
+  .note { margin-top: 22px; }
+
+  footer { background: var(--deep); color: var(--khaki); border-top: var(--hair); padding: 28px max(5vw, 20px) 64px; font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer span a { text-decoration: underline; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr 1fr; }
+    .pager .ring { display: none; }
+    .row { grid-template-columns: repeat(20, 1fr); gap: 3px; }
+    .row i { aspect-ratio: 1 / 1.8; }
+  }
+</style>

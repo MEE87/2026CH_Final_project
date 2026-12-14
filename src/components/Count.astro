@@ -69,7 +69,7 @@ import Next from './Next.astro';
       <div class="rv"><span class="label">five years</span><b class="num">+{facts.growth}%</b><p>2021到2025年底，原住民人口增加了 {fmt(total.y114 - total.y110)} 人</p></div>
       <div class="rv"><span class="label">unregistered</span><b class="num" data-count={facts.unregistered} data-comma>{fmt(facts.unregistered)}</b><p>戶籍上還沒寫下自己是哪一族的人</p></div>
     </div>
-    <p class="src label zh">資料：內政部統計處〈115年第8週內政統計通報〉，戶籍資料至2025年底。西拉雅族2026年才核定為第17族，不在此統計內。</p>
+    <p class="src label zh"><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/nations/`}>各族人口、分布與正名年份，見十七族分頁 →</a><br />資料：內政部統計處〈115年第8週內政統計通報〉，戶籍資料至2025年底。西拉雅族2026年才核定為第17族，不在此統計內。</p>
   </div>
   <Next href="#atlas" no="08" label="atlas" text="這些人，住在臺灣的哪裡？" />
 </section>

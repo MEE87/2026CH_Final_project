@@ -1,0 +1,60 @@
+---
+// 各族分頁總覽：17張卡片，依2025年底人口排序（西拉雅族2026年才核定，排最後）。
+import Base from '../../layouts/Base.astro';
+import Frame from '../../components/Frame.astro';
+import Header from '../../components/Header.astro';
+import { nationPages, statsFor } from '../../data/nationPages';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const home = `${base}/`;
+const fmt = (v: number) => v.toLocaleString('en-US');
+const rows = nationPages.map((n) => ({ n, s: statsFor(n) }));
+const max = Math.max(...rows.map((r) => r.s?.y114 ?? 0));
+---
+<Base title="十七個名字｜還我名字" description="臺灣政府認定的17個原住民族：各族人口、正名年份與縣市分布。">
+  <Frame />
+  <Header home={home} />
+  <main>
+    <section class="band dark head">
+      <div class="wrap">
+        <p class="kicker label">17 nations — 各族分頁</p>
+        <h1 class="huge stripe">十七個名字</h1>
+        <p class="lede">每一族一頁：2025年底的人口、五年增減、族人住在哪些縣市，以及這個名字是哪一年被政府認定的。點一張卡片進去看。</p>
+      </div>
+    </section>
+    <section class="band">
+      <div class="wrap">
+        <ol class="cards">
+          {rows.map(({ n, s }, i) => (
+            <li class="rv">
+              <a href={`${base}/nations/${n.slug}/`}>
+                <span class="label">{String(i + 1).padStart(2, '0')} — {n.latin}</span>
+                <b>{n.name}</b>
+                <span class="bar"><i style={`--w:${s ? Math.max(1.5, (s.y114 / max) * 100) : 0}%`}></i></span>
+                <span class="meta">
+                  <span class="num">{s ? fmt(s.y114) : '—'}</span>
+                  <span>{n.since ? `${n.since.slice(0, 4)} 認定` : '九族之一'}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <p class="note">人口：內政部統計處，2025年底戶籍資料。西拉雅族2026年7月30日才核定為第17族，不在這份統計內。<a href={home + '#nations'}>回到正文的「從九族到十七族」</a></p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .head { padding-top: clamp(120px, 16vh, 180px); }
+  .huge { --c: var(--khaki); font: 900 clamp(64px, 12vw, 190px)/1.05 var(--zh); margin: 0 0 28px; }
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .cards a { display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; min-height: 180px; border: 1px solid rgba(44, 40, 36, .45); text-decoration: none; transition: background .3s, color .3s; }
+  .cards a:hover { background: var(--ink); color: var(--khaki); }
+  .cards .label { opacity: .7; }
+  .cards b { font: 600 28px/1.25 var(--zh); letter-spacing: .03em; }
+  .bar { margin-top: auto; display: block; height: 10px; }
+  .bar i { display: block; height: 100%; width: var(--w); background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px); }
+  .meta { display: flex; justify-content: space-between; font-size: 13px; }
+  .meta .num { font-size: 18px; }
+  .note { margin-top: 28px; font-size: 14px; }
+</style>

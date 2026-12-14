@@ -1,20 +1,24 @@
 ---
 // 頁首：左「選單」、中間字標、右邊膠囊按鈕，排法照 sondaven.com。
+interface Props { home?: string }
+// 分頁用：home 是首頁網址，連結都接在它後面
+const { home = '' } = Astro.props;
+const nationsUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/nations/`;
 const links = [
   ['#dongpu', '東埔', 'Dongpu'], ['#words', '文字', 'Testimony'], ['#names', '被命名', 'Named'],
   ['#turn', '轉折', 'Turning point'], ['#timeline', '時間軸', 'Timeline'], ['#nations', '族名', 'Nations'],
   ['#count', '100個人', 'Census'], ['#atlas', '分布', 'Atlas'], ['#places', '地名', 'Places'], ['#mynames', '姓名', 'Names'],
   ['#now', '現在', 'Now'], ['#quiz', '小考', 'Quiz'],
-];
+].map(([h, l, e]) => [home + h, l, e]);
 ---
 <header class="top" id="top">
   <button class="menu" id="menu-btn" aria-expanded="false" aria-controls="menu">
     <span class="burger" aria-hidden="true"><i></i><i></i></span><span class="label">章節 menu</span>
   </button>
-  <a class="logo" href="#hero" aria-label="回到頁首">還我名字</a>
+  <a class="logo" href={home + '#hero'} aria-label="回到頁首">還我名字</a>
   <div class="right">
     <span class="label yrs">1987 — 2026</span>
-    <a class="pill" href="#sources">資料來源</a>
+    <a class="pill" href={home ? nationsUrl : '#sources'}>{home ? '各族分頁' : '資料來源'}</a>
   </div>
   <div class="bar" id="progress"></div>
 </header>
@@ -24,6 +28,7 @@ const links = [
     {links.map(([href, label, en], i) => (
       <li><a href={href}><span class="label">{String(i + 1).padStart(2, '0')} — {en}</span><b>{label}</b></a></li>
     ))}
+    <li><a href={nationsUrl}><span class="label">{String(links.length + 1).padStart(2, '0')} — 17 nations</span><b>各族分頁</b></a></li>
   </ol>
   <p class="label">還我名字：臺灣原住民族正名史</p>
 </nav>
