@@ -32,4 +32,8 @@ export const sources: [string, string][] = [
   ['莫那能〈恢復我們的姓名〉，收於《大學國文選：永續關懷之跨域閱讀思辨與表達》', 'https://sharing.com.tw/pdf/1LL54/%E8%A9%A6%E8%AE%80.pdf'],
   ['內政部統計處〈115年第8週內政統計通報：114年底原住民人口數62.9萬人〉（各族人口）', 'https://www.moi.gov.tw/News_Content.aspx?n=2905&s=336847'],
   ['內政部國土測繪中心〈直轄市、縣市界線(TWD97經緯度)〉1140318版（地圖界線，政府資料開放授權條款第1版）', 'https://data.gov.tw/dataset/7442'],
+  ['教育部人權及轉型正義教育資源網〈台灣原住民權利發展與現況〉（1988年權利宣言）', 'https://hre.pro.edu.tw/article/3863'],
+  ['Taipei Times, Taiwan in Time: July 31 to Aug. 6 (2017/07/30)（原權會成立）', 'https://www.taipeitimes.com/News/feat/archives/2017/07/30/2003675571'],
+  ['自由時報〈平埔原民身分認定新進展 巴宰、大武壠族群草案徵詢意見至11/18〉', 'https://news.ltn.com.tw/news/life/breakingnews/5624508'],
+  ['自由時報〈平埔族身分法三讀通過 原民會：9族群申請將盡速審議〉', 'https://news.ltn.com.tw/news/politics/breakingnews/5214669'],
 ];
