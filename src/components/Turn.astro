@@ -1,0 +1,29 @@
+---
+const facts = [
+  { n: 1987, text: '原住民族運動史上街頭運動最多的一年：東埔挖墳、華西街救援雛妓遊行、為湯英伸請命，都在這一年。' },
+  { n: 1994, text: '8月1日，憲法增修條文把「山胞」改為「原住民」。這一天後來成為原住民族日。' },
+  { n: 17, text: '到2026年，政府認定的原住民族從9族增加到17族，還有8個平埔族群在等審議。' },
+];
+---
+<section id="turn" class="band">
+  <div class="wrap">
+    <h2 class="giant rv">東埔之後第七年，<br />「山胞」從憲法裡消失了。</h2>
+    <div class="grid">
+      {facts.map((f) => (
+        <div class="fact rv">
+          <b class="num" data-count={f.n}>{f.n}</b>
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .giant { font-size: clamp(36px, 6vw, 88px); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vw, 56px); }
+  .fact { border: var(--line); border-radius: var(--radius); padding: 22px 24px; background: var(--cream); }
+  .fact b { display: block; font-size: clamp(56px, 7vw, 96px); line-height: 1; color: var(--rust); font-weight: 400; }
+  .fact p { margin: 14px 0 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

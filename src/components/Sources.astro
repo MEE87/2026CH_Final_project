@@ -1,0 +1,32 @@
+---
+import { sources } from '../data/sources';
+---
+<section id="sources" class="band">
+  <div class="wrap">
+    <h2 class="giant">資料來源</h2>
+    <div class="disc">
+      <b>資料說明：</b>內容整理至2026年12月14日。吳鳳銅像倒下的日期，多數資料記為1988年12月31日，少數記為1989年初；「原住民族」入憲，本頁依原民會相關資料記為1997年第四次修憲；東埔族人抬棺北上的日期各資料不一，故未列出。
+    </div>
+    <ol>
+      {sources.map(([t, href]) => <li><a href={href} target="_blank" rel="noopener">{t}</a></li>)}
+    </ol>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>大學國文期末作業：文學轉譯計畫。以東埔挖墳事件為起點，整理臺灣原住民族正名運動。</span>
+    <a href="#hero">回到頁首 ↑</a>
+  </div>
+</footer>
+
+<style>
+  #sources { background: var(--plum); color: var(--cream); }
+  .giant { color: var(--sand); }
+  .disc { background: var(--brown); border-radius: 16px; padding: 18px 22px; font-size: 15px; margin: 28px 0 32px; max-width: 860px; }
+  ol { columns: 2 340px; column-gap: 40px; padding-left: 1.4em; font-size: 15px; color: var(--sand); margin: 0; }
+  li { break-inside: avoid; margin-bottom: 10px; }
+  li a { color: var(--cream); text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  li a:hover { color: var(--sand); }
+  footer { background: var(--plum); color: var(--sand); border-top: 2px solid var(--brown); padding: 26px max(4vw, 18px) 56px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>

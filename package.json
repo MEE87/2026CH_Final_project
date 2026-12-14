@@ -1,0 +1,15 @@
+{
+  "name": "huan-wo-ming-zi",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "還我名字：以東埔挖墳事件為起點的臺灣原住民族正名運動互動網頁",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

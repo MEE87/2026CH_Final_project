@@ -1,0 +1,36 @@
+---
+const facts = [
+  { big: '停車場', text: '1987年鄉長說「永不遷移」的東埔墓地，如今是溫泉區的停車場。遷葬後的族人和東光部落共用墓園，空間不夠用。' },
+  { big: '1336', count: 1336, text: '西拉雅族在2026年7月30日由行政院核定，成為第17族。8月13日開放登記，到9月底有1萬2178人申請登載名冊，其中1336人完成身分登記。' },
+  { big: '8', count: 8, text: '噶哈巫、巴宰、道卡斯、大武壠、拍瀑拉、馬卡道、巴布薩、凱達格蘭，仍在等待民族核定。平埔族群的政治參與、福利等權益，還要3年內修法補上。' },
+];
+---
+<section id="now" class="band">
+  <div class="wrap">
+    <h2 class="huge rv">正名，<br />還在路上。</h2>
+    <div class="grid">
+      {facts.map((f) => (
+        <div class="fact rv">
+          {f.count !== undefined
+            ? <b class="num" data-count={f.count}>{f.big}</b>
+            : <b class="word">{f.big}</b>}
+          <p>{f.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="end rv">從東埔山坡上被挖開的墳，到憲法裡改掉的兩個字，正名一直是同一個問題：這片土地上的人，能不能決定自己是誰。</p>
+  </div>
+</section>
+
+<style>
+  #now { background: var(--rust); color: var(--cream); }
+  .huge { font: 900 clamp(64px, 13vw, 200px)/.98 var(--zh); letter-spacing: -.03em; color: var(--cream); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(36px, 5vw, 64px); }
+  .fact { background: var(--plum); border-radius: var(--radius); padding: 24px; }
+  .fact b { display: block; line-height: 1; color: var(--sand); }
+  .fact .num { font-size: clamp(56px, 7vw, 96px); font-weight: 400; }
+  .fact .word { font: 900 clamp(48px, 5.6vw, 76px)/1.05 var(--zh); }
+  .fact p { margin: 16px 0 0; }
+  .end { font: 900 clamp(22px, 2.6vw, 32px)/1.55 var(--zh); margin-top: clamp(40px, 6vw, 72px); max-width: 28em; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

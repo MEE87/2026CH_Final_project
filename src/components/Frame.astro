@@ -1,0 +1,35 @@
+---
+// 整頁外框（圓角黑框）與右下角的動畫開關，參考 daveholloway.uk 的外框與 GOLD 開關。
+---
+<div class="frame" aria-hidden="true"></div>
+<button id="motion-toggle" class="pill" aria-pressed="true" title="開關頁面動畫">
+  <span>動畫</span><i></i>
+</button>
+
+<style>
+  .frame {
+    position: fixed; inset: 0; z-index: 60; pointer-events: none;
+    border: var(--frame) solid var(--plum); overflow: hidden;
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 0;
+    border-radius: var(--radius); box-shadow: 0 0 0 40px var(--plum);
+  }
+  .pill {
+    position: fixed; z-index: 61; left: 50%; bottom: 2px; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 10px; min-height: 36px;
+    padding: 0 8px 0 16px; border: 0; border-radius: 999px;
+    background: var(--plum); color: var(--sand);
+    font: 800 17px/1 var(--cond); letter-spacing: .04em;
+  }
+  .pill i {
+    width: 40px; height: 22px; border-radius: 999px; background: var(--brown); position: relative;
+    transition: background .3s;
+  }
+  .pill i::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--sand); transition: transform .3s;
+  }
+  .pill[aria-pressed="true"] i { background: var(--rust); }
+  .pill[aria-pressed="true"] i::after { transform: translateX(18px); }
+</style>

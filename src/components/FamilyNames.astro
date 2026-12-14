@@ -1,0 +1,75 @@
+---
+const laws = [
+  ['1984', '原權會把「還我姓氏」列為運動訴求。後來《高山青》創辦人劉文雄、林文正，也分別恢復為夷將・拔路兒、伊凡・諾幹。'],
+  ['1995', '立法院修正《姓名條例》，原住民可以回復傳統姓名，但身分證上仍須用漢字登記。'],
+  ['2003', '再修《姓名條例》：傳統姓名或漢人姓名，都可以並列傳統姓名的羅馬拼音。'],
+  ['2024', '5月29日修正公布：名字可以只用原住民族文字單獨登記；依文化慣俗改名，例如雅美族因孩子出生而改名，不再受改名次數限制。'],
+];
+const people = [
+  ['祖父', '原本的名字', '夏本・藍波安'],
+  ['父親', '原本的名字', '夏曼・藍波安'],
+  ['孩子', '還沒出生', '希・藍波安'],
+];
+---
+<section id="mynames" class="band">
+  <div class="wrap">
+    <h2 class="giant rv">名字會長大的人</h2>
+    <div class="grid">
+      <div class="rv">
+        <p class="lede">戰後，原住民被要求登記漢人姓名。可是許多族群的名字，本來就不是一個「姓」加一個「名」。雅美（達悟）族採「親從子名制」：長輩的稱呼，會隨著第一個孩子出生而改變。</p>
+        <div class="fam" aria-live="polite">
+          {people.map(([who, before, after]) => (
+            <div class="pp" data-before={before} data-after={after}><small>{who}</small><b>{before}</b></div>
+          ))}
+        </div>
+        <button id="born">第一個孩子出生，取名「藍波安」</button>
+        <p class="src">例子取自原住民族委員會提交憲法法庭的說明。布農族則用家（氏族）名，例如「尤哈尼・伊斯卡卡夫特」，意思是伊斯卡卡夫特氏族的尤哈尼。</p>
+      </div>
+      <ul class="law rv">
+        {laws.map(([y, t]) => <li><time class="num">{y}</time><p>{t}</p></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  #mynames { background: var(--plum); color: var(--cream); }
+  .giant { color: var(--sand); }
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 72px); margin-top: 32px; }
+  .fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+  .pp {
+    background: var(--brown); border-radius: 16px; padding: 18px 12px; min-height: 150px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center; transition: background .4s, transform .4s;
+  }
+  .pp small { color: var(--sand); font-size: 14px; }
+  .pp b { font: 900 clamp(18px, 2.1vw, 24px)/1.3 var(--zh); margin-top: 8px; }
+  .pp.ch { background: var(--rust); transform: translateY(-6px); }
+  .pp.ch b { animation: pop .5s ease; }
+  .pp:nth-child(2).ch { transition-delay: .12s; } .pp:nth-child(1).ch { transition-delay: .24s; }
+  @keyframes pop { from { opacity: 0; transform: translateY(12px); } }
+  #born {
+    margin-top: 16px; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 0;
+    background: var(--sand); color: var(--plum); font-weight: 900;
+  }
+  #born:hover { background: var(--cream); }
+  .src { margin-top: 16px; font-size: 15px; color: #cbb59a; }
+  .law { list-style: none; padding: 0; margin: 0; }
+  .law li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 2px solid var(--brown); }
+  .law time { font-size: 34px; line-height: 1; color: var(--sand); }
+  .law p { margin: 0; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .law li { grid-template-columns: 84px minmax(0, 1fr); } .law time { font-size: 26px; } }
+</style>
+
+<script>
+  const btn = document.getElementById('born')!;
+  const pp = [...document.querySelectorAll<HTMLElement>('#mynames .pp')];
+  let born = false;
+  btn.addEventListener('click', () => {
+    born = !born;
+    pp.forEach((p) => {
+      p.querySelector('b')!.textContent = born ? p.dataset.after! : p.dataset.before!;
+      p.classList.toggle('ch', born);
+    });
+    btn.textContent = born ? '重來一次' : '第一個孩子出生，取名「藍波安」';
+  });
+</script>

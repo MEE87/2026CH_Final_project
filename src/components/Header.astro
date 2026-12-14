@@ -1,0 +1,62 @@
+---
+const links = [
+  ['#dongpu', '東埔'], ['#names', '被命名'], ['#timeline', '時間軸'], ['#nations', '族名'],
+  ['#mynames', '姓名'], ['#places', '地名'], ['#words', '文字'], ['#now', '現在'],
+];
+---
+<header class="top">
+  <a class="logo" href="#hero" aria-label="回到頁首">
+    <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 38 L20 12 L32 26 L44 6 L62 38Z" fill="currentColor"/></svg>
+    <b>還我名字</b>
+  </a>
+  <nav data-nav aria-label="章節">
+    {links.map(([href, label]) => <a href={href}>{label}</a>)}
+  </nav>
+  <a class="cta" href="#sources">資料來源</a>
+  <div class="bar" id="progress"></div>
+</header>
+
+<style>
+  .top {
+    position: sticky; top: 0; z-index: 40;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+    margin: 0 calc(-1 * var(--frame)); padding-top: var(--frame);
+    background: var(--sand); border-bottom: var(--line);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px; padding: 0 20px 0 28px; text-decoration: none;
+    border-right: var(--line);
+  }
+  .logo svg { width: 34px; color: var(--plum); }
+  .logo b { font: 900 18px var(--zh); white-space: nowrap; }
+  nav {
+    display: flex; justify-content: flex-end; gap: 2px; overflow-x: auto; scrollbar-width: none;
+    padding: 0 10px;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: none; padding: 18px 10px; text-decoration: none; font: 700 16px var(--zh);
+    position: relative;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: 12px; height: 3px;
+    background: var(--rust); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  nav a:hover::after, nav a.on::after { transform: scaleX(1); }
+  .cta {
+    display: flex; align-items: center; padding: 0 26px 0 22px; text-decoration: none;
+    background: var(--rust); color: var(--cream); font: 900 16px var(--zh); white-space: nowrap;
+    border-left: var(--line); transition: background .25s;
+  }
+  .cta:hover { background: var(--plum); }
+  .bar {
+    position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--rust);
+    transform: scaleX(0); transform-origin: left;
+  }
+  @media (max-width: 760px) {
+    .logo b { display: none; }
+    .logo { padding: 0 12px 0 20px; }
+    .cta { padding: 0 16px; }
+    nav { justify-content: flex-start; }
+  }
+</style>

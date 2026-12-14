@@ -1,0 +1,101 @@
+---
+import { events, tags, type Tag } from '../data/timeline';
+const keys = Object.keys(tags) as Tag[];
+const count = (k?: Tag) => events.filter((e) => !k || e.tag === k).length;
+---
+<section id="timeline" class="band">
+  <div class="wrap">
+    <div class="head rv">
+      <h2 class="giant">正名運動<br />時間軸</h2>
+      <span class="range num">1983—2026</span>
+    </div>
+    <p class="lede rv">正名不只是一個稱呼。它包括族群的總稱、每個人的名字、土地上的地名、每一族的族名，以及被扭曲的歷史。用下面的按鈕篩選。</p>
+
+    <div class="chips" id="tl-chips" role="group" aria-label="篩選事件類別">
+      <button aria-pressed="true" data-k="">全部<b>{count()}</b></button>
+      {keys.map((k) => <button aria-pressed="false" data-k={k}>{tags[k]}<b>{count(k)}</b></button>)}
+    </div>
+
+    <div class="tl" id="tl">
+      <div class="fill" id="tl-fill"></div>
+      {events.map((e) => (
+        <article class:list={['ev', 'rv', { key: e.key }]} data-k={e.tag}>
+          <div class="y"><span class="yy">{e.y}</span><small>{e.d}</small></div>
+          <div class="card">
+            <span class={`tag t-${e.tag}`}>{tags[e.tag]}</span>
+            <h3>{e.title}</h3>
+            <p>{e.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #timeline { background: var(--brown); color: var(--cream); }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .giant { color: var(--sand); }
+  .range { font-size: clamp(32px, 6vw, 84px); color: var(--rust); line-height: 1; -webkit-text-stroke: 2px var(--sand); color: transparent; }
+  .lede { margin-top: 24px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 44px; }
+  .chips button {
+    min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--sand);
+    background: none; color: var(--sand); font-size: 15px; font-weight: 700; transition: background .2s, color .2s;
+  }
+  .chips button b { font-weight: 500; opacity: .7; margin-left: 6px; }
+  .chips button[aria-pressed="true"] { background: var(--sand); color: var(--plum); }
+
+  .tl { --left: clamp(86px, 13vw, 150px); --rail: calc(var(--left) - 22px); position: relative; padding-left: var(--left); }
+  .tl::before, .fill { content: ""; position: absolute; left: var(--rail); top: 0; bottom: 0; width: 3px; background: #6b4b45; }
+  .fill { background: var(--rust); bottom: auto; height: 0; }
+  .ev { position: relative; padding-bottom: 28px; }
+  .ev[hidden] { display: none; }
+  .ev::before {
+    content: ""; position: absolute; left: calc(var(--rail) - var(--left) - 7px); top: 12px;
+    width: 17px; height: 17px; border-radius: 50%; background: var(--brown); border: 3px solid var(--sand);
+  }
+  .ev.key::before { background: var(--rust); }
+  .y { position: absolute; right: calc(100% + 40px); top: 0; text-align: right; }
+  .yy { display: block; font: 800 clamp(30px, 3.4vw, 44px)/1 var(--cond); color: var(--sand); }
+  .y small { font: 700 15px var(--cond); color: #cbb59a; letter-spacing: .05em; }
+  .card {
+    background: var(--sand); color: var(--plum); border-radius: 16px; padding: 18px 22px; max-width: 860px;
+    transition: transform .3s;
+  }
+  .card:hover { transform: translateX(6px); }
+  .key .card { box-shadow: inset 0 0 0 4px var(--rust); }
+  .card h3 { font: 900 clamp(19px, 2vw, 23px)/1.3 var(--zh); margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 16px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; border: 2px solid transparent; }
+  .t-call { background: var(--rust); color: var(--cream); }
+  .t-name { background: var(--plum); color: var(--sand); }
+  .t-place { background: var(--brown); color: var(--cream); }
+  .t-nation { border-color: var(--plum); color: var(--plum); }
+  .t-land { border-color: var(--rust); color: #8f3520; }
+  .t-law { border-color: var(--brown); color: var(--brown); border-style: dashed; }
+  @media (max-width: 560px) { .y { right: calc(100% + 30px); } .yy { font-size: 26px; } }
+</style>
+
+<script>
+  const tl = document.getElementById('tl')!;
+  const fill = document.getElementById('tl-fill')!;
+  const chips = document.getElementById('tl-chips')!;
+  const draw = () => {
+    const r = tl.getBoundingClientRect();
+    fill.style.height = `${Math.max(0, Math.min(r.height, innerHeight * 0.6 - r.top))}px`;
+  };
+  chips.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b) return;
+    chips.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const k = b.dataset.k;
+    tl.querySelectorAll<HTMLElement>('.ev').forEach((ev) => {
+      ev.hidden = !!k && ev.dataset.k !== k;
+      ev.classList.remove('pre');
+    });
+    draw();
+  });
+  addEventListener('tick', draw);
+  draw();
+</script>

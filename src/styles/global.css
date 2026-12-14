@@ -1,0 +1,48 @@
+/* 配色：深梅、可可、赭紅、沙。整站在淺色、深色模式下都用同一組顏色。 */
+:root {
+  color-scheme: light;
+  --plum: #2e1b28;
+  --brown: #4f3532;
+  --rust: #b5452c;
+  --sand: #dbc4a2;
+  --cream: #f3e6d3;      /* 沙色的淺階，給深色底上的內文 */
+  --line: 2px solid var(--plum);
+  --frame: 10px;
+  --radius: 20px;
+  --display: "Gasoek One", "Noto Sans TC", sans-serif;          /* 數字、拉丁巨字 */
+  --cond: "Alumni Sans", "Noto Sans TC", sans-serif;            /* 窄長字 */
+  --zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--plum);
+  font: 17px/1.75 var(--zh);
+  overflow-x: clip;
+  padding: 0 var(--frame) var(--frame);
+}
+h1, h2, h3 { margin: 0; line-height: 1.1; }
+p { margin: 0 0 1em; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+img, svg { max-width: 100%; }
+
+.band { padding: clamp(56px, 8vw, 120px) max(4vw, 18px); border-top: var(--line); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.giant { font: 900 clamp(48px, 9vw, 132px)/1 var(--zh); letter-spacing: -0.02em; }
+.lede { font-size: clamp(17px, 1.5vw, 19px); max-width: 40em; }
+.num { font-family: var(--display); font-weight: 400; }
+
+/* 進場動畫：只有在 JS 跑起來後才會先藏起來，沒有 JS 時內容照常顯示 */
+.rv { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv.pre { opacity: 0; transform: translateY(32px); }
+
+/* 動畫開關（右下角的膠囊按鈕）與系統的減少動態設定 */
+:root.still *, :root.still *::before, :root.still *::after { animation-play-state: paused !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
