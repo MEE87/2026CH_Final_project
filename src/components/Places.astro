@@ -3,9 +3,9 @@ import { places } from '../data/places';
 import Duo from './Duo.astro';
 import Next from './Next.astro';
 ---
-<section id="places" class="band">
+<section id="places" class="band dark">
   <div class="wrap">
-    <p class="kicker label">chapter 08 — 地名 place names</p>
+    <p class="kicker label">chapter 09 — 地名 place names</p>
     <div class="title">
       <h2 class="giant rv">把地名<br />還給土地</h2>
       <Duo id="slate" ratio="4 / 3" class="rv" />
@@ -25,7 +25,7 @@ import Next from './Next.astro';
       ))}
     </div>
   </div>
-  <Next href="#mynames" no="09" label="personal names" text="最後，回到每一個人自己的名字。" />
+  <Next href="#mynames" no="10" label="personal names" text="最後，回到每一個人自己的名字。" />
 </section>
 
 <style>
@@ -33,12 +33,12 @@ import Next from './Next.astro';
   .giant { font-size: clamp(52px, 8.6vw, 132px); }
   .lede { margin-top: 36px; }
   .signs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(40px, 5vw, 72px); }
-  .sign { border-top: 1px solid var(--ink); padding-top: 26px; display: flex; flex-direction: column; gap: 6px; }
+  .sign { border-top: var(--hair); padding-top: 26px; display: flex; flex-direction: column; gap: 6px; }
   .post { position: relative; padding-bottom: 30px; margin-bottom: 12px; }
-  .post::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 30px; background: var(--ink); }
+  .post::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 30px; background: var(--khaki); }
   .plate {
-    position: relative; overflow: hidden; background: var(--ink); color: #e6dac4;
-    outline: 1px solid var(--ink); outline-offset: 4px;
+    position: relative; overflow: hidden; background: #e6dac4; color: var(--ink);
+    outline: 1px solid var(--khaki); outline-offset: 4px;
     padding: 22px 12px; text-align: center; font: 600 clamp(24px, 2.6vw, 34px)/1.2 var(--zh); letter-spacing: .12em;
   }
   .plate s {
@@ -51,7 +51,7 @@ import Next from './Next.astro';
   @keyframes wob { 30% { transform: rotate(-1.5deg); } 60% { transform: rotate(1deg); } }
   .sign .label { opacity: .6; }
   time { font-size: 30px; line-height: 1.1; }
-  .sign p { margin: 6px 0 18px; font-size: 15.5px; color: #3b352f; }
+  .sign p { margin: 6px 0 18px; font-size: 15.5px; color: var(--pale); }
   .flip { margin-top: auto; align-self: flex-start; }
   @media (max-width: 860px) { .title, .signs { grid-template-columns: 1fr; } }
 </style>

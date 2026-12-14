@@ -109,8 +109,8 @@ JOBS = [
     ("07.jpg", "monument", 1200, 7, 0.05, 1.0, True, INK),       # 信義鄉布農族紀念碑
     ("04.jpg", "laipunuk", 1600, 8, 0.06, 0.9, True, KHAKI),     # 內本鹿布農族人 1930
     ("03.jpg", "torii", 900, 6, 0.0, 1.0, True, INK),            # 鳥居龍藏 1900 布農族
-    ("00.jpg", "shaman", 1000, 7, 0.04, 1.0, True, KHAKI),       # 1935 布農族巫師
-    ("12.jpg", "slate", 1400, 8, 0.0, 1.1, True, INK),           # 布農族石板屋
+    ("00.jpg", "shaman", 1000, 7, 0.04, 1.0, True, INK),       # 1935 布農族巫師
+    ("12.jpg", "slate", 1400, 8, 0.0, 1.1, True, KHAKI),           # 布農族石板屋
     ("10.jpg", "ridge", 2400, 9, 0.1, 1.4, False, KHAKI),        # 東埔山山頂全景
 ]
 
@@ -127,6 +127,9 @@ def main(src: Path):
         save(lines(ImageOps.autocontrast(img.convert("L"), cutoff=1), width, pitch, ink, jit, gam,
                          invert=ink == KHAKI), f"{name}-lines.png")
     save(lines(hillside(), 1600, 8, INK, 0.05, 1.0), "hillside-lines.png")
+    # 給互動線條畫布（Wave.astro）用的小張灰階圖
+    hillside().resize((320, 180), Image.LANCZOS).save(OUT / "hillside-gray.png", optimize=True)
+    ImageOps.autocontrast(Image.open(src / "11.jpg").convert("L"), cutoff=1).resize((360, 240), Image.LANCZOS).save(OUT / "clouds-gray.png", optimize=True)
     save(lines(tags(), 1400, 7, INK, 0.0, 1.0), "tags-lines.png")
 
 

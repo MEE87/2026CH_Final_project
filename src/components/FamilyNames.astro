@@ -13,9 +13,9 @@ const people = [
 ];
 import Next from './Next.astro';
 ---
-<section id="mynames" class="band dark">
+<section id="mynames" class="band">
   <div class="wrap">
-    <p class="kicker label">chapter 09 — 姓名 personal names</p>
+    <p class="kicker label">chapter 10 — 姓名 personal names</p>
     <div class="title">
       <h2 class="giant rv">名字會<br />長大的人</h2>
       <Duo id="shaman" ratio="3 / 4" class="rv" />
@@ -45,21 +45,21 @@ import Next from './Next.astro';
   .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); margin-top: clamp(48px, 6vw, 88px); }
   .fam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin-top: 12px; }
   .pp {
-    border: 1px solid rgba(168, 148, 116, .4); padding: 18px 10px; min-height: 160px; text-align: center;
+    border: 1px solid rgba(44, 40, 36, .4); padding: 18px 10px; min-height: 160px; text-align: center;
     display: flex; flex-direction: column; justify-content: center; transition: background .5s, color .5s;
   }
   .pp small { opacity: .7; }
   .pp b { font: 600 clamp(17px, 2vw, 24px)/1.35 var(--zh); margin-top: 10px; letter-spacing: .03em; }
-  .pp.ch { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
+  .pp.ch { background: var(--ink); color: var(--khaki); border-color: var(--ink); }
   .pp.ch b { animation: pop .6s ease; }
   .pp:nth-child(2).ch { transition-delay: .12s; } .pp:nth-child(1).ch { transition-delay: .24s; }
   @keyframes pop { from { opacity: 0; filter: blur(6px); } }
   #born { margin-top: 18px; }
-  .src { margin-top: 18px; font-size: 14px; color: var(--pale); }
+  .src { margin-top: 18px; font-size: 14px; color: #3b352f; }
   .law { list-style: none; padding: 0; margin: 0; }
-  .law li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-top: 1px solid rgba(168, 148, 116, .3); }
+  .law li { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 22px 0; border-top: 1px solid rgba(44, 40, 36, .3); }
   .law time { font-size: 40px; line-height: 1; font-weight: 400; }
-  .law p { margin: 0; color: var(--pale); }
+  .law p { margin: 0; color: #3b352f; }
   @media (max-width: 860px) {
     .title, .grid { grid-template-columns: 1fr; }
     .law li { grid-template-columns: 84px minmax(0, 1fr); } .law time { font-size: 30px; }

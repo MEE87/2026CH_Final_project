@@ -1,0 +1,129 @@
+---
+// 互動直條線畫布：把一張灰階小圖畫成直條線，線會被滑鼠推開、平常也會像風吹過一樣微微擺動。
+// 沒有 JS 或開啟「減少動態」時，顯示原本的靜態直條線圖。
+import { img } from '../lib/img';
+interface Props { gray: string; fallback: string; alt?: string; color?: 'ink' | 'khaki'; invert?: boolean; pitch?: number; ratio?: string; class?: string }
+const { gray, fallback, alt = '', color = 'ink', invert = false, pitch = 8, ratio = '16 / 9', class: cls } = Astro.props;
+---
+<div class:list={['wave', cls]} style={`--ratio:${ratio}`} data-gray={img(gray)} data-color={color} data-invert={invert ? '1' : ''} data-pitch={pitch}>
+  <img src={img(fallback)} alt={alt} loading="lazy" />
+  <canvas aria-hidden="true"></canvas>
+</div>
+
+<style>
+  .wave { position: relative; aspect-ratio: var(--ratio); overflow: hidden; }
+  .wave img, .wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .wave canvas { opacity: 0; transition: opacity .6s; }
+  .wave.live canvas { opacity: 1; }
+  .wave.live img { opacity: 0; }
+</style>
+
+<script>
+  const COLORS = { ink: '#2c2824', khaki: '#a89474' } as const;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  class Wave {
+    el: HTMLElement; cv: HTMLCanvasElement; ctx: CanvasRenderingContext2D;
+    src = new Image(); dark: Float32Array = new Float32Array(); cols = 0; rows = 0;
+    pitch: number; step = 3; w = 0; h = 0; dpr = 1;
+    mx = -9999; my = -9999; px = -9999; py = -9999; pow = 0; visible = false; t0 = performance.now();
+
+    constructor(el: HTMLElement) {
+      this.el = el;
+      this.cv = el.querySelector('canvas')!;
+      this.ctx = this.cv.getContext('2d')!;
+      this.pitch = Number(el.dataset.pitch) || 8;
+      this.src.onload = () => { this.resize(); el.classList.add('live'); this.frame(); };
+      this.src.src = el.dataset.gray!;
+      new ResizeObserver(() => this.src.complete && this.resize()).observe(el);
+      new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this.frame(); }).observe(el);
+      // 聽整個視窗：圖上疊著別的元素（例如序章的小照片）時也照樣有反應
+      addEventListener('pointermove', (e) => {
+        if (!this.visible) return;
+        const r = this.cv.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        const inside = x > -60 && y > -60 && x < r.width + 60 && y < r.height + 60;
+        this.mx = inside ? x : -9999; this.my = inside ? y : -9999;
+      }, { passive: true });
+      el.addEventListener('wake', () => this.frame());
+    }
+
+    resize() {
+      const r = this.el.getBoundingClientRect();
+      this.dpr = Math.min(2, devicePixelRatio || 1);
+      this.w = r.width; this.h = r.height;
+      this.cv.width = Math.round(this.w * this.dpr); this.cv.height = Math.round(this.h * this.dpr);
+      this.cols = Math.ceil(this.w / this.pitch) + 1;
+      this.rows = Math.ceil(this.h / this.step) + 1;
+      // 灰階圖照 object-fit: cover 的方式取樣
+      const off = document.createElement('canvas');
+      off.width = this.cols; off.height = this.rows;
+      const o = off.getContext('2d')!;
+      const s = Math.max(this.cols / this.src.width, this.rows / this.src.height);
+      const dw = this.src.width * s, dh = this.src.height * s;
+      o.drawImage(this.src, (this.cols - dw) / 2, (this.rows - dh) / 2, dw, dh);
+      const px = o.getImageData(0, 0, this.cols, this.rows).data;
+      const inv = this.el.dataset.invert === '1';
+      this.dark = new Float32Array(this.cols * this.rows);
+      for (let i = 0; i < this.dark.length; i++) {
+        const v = px[i * 4] / 255;
+        this.dark[i] = inv ? v : 1 - v;
+      }
+      this.draw(performance.now());
+    }
+
+    draw(now: number) {
+      const { ctx, cols, rows, pitch, step, dpr } = this;
+      const t = (now - this.t0) / 1000;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, this.w, this.h);
+      ctx.fillStyle = COLORS[(this.el.dataset.color as keyof typeof COLORS) || 'ink'];
+      // 滑鼠位置平滑跟隨，力道漸入漸出
+      const on = this.mx > -9000;
+      if (on) {
+        if (this.px < -9000) { this.px = this.mx; this.py = this.my; }
+        this.px += (this.mx - this.px) * 0.15; this.py += (this.my - this.py) * 0.15;
+      }
+      this.pow += ((on ? 1 : 0) - this.pow) * 0.08;
+      const R = Math.max(120, this.w * 0.14);
+      const calm = reduce ? 0 : 1;
+      ctx.beginPath();
+      for (let c = 0; c < cols; c++) {
+        const x0 = c * pitch + pitch / 2;
+        const left: number[] = [], right: number[] = [];
+        for (let r = 0; r < rows; r++) {
+          const y = r * step;
+          let dx = calm * Math.sin(y * 0.012 + t * 0.9 + c * 0.15) * 1.4;   // 微風
+          let thick = 1;
+          if (this.pow > 0.01) {
+            const ex = x0 - this.px, ey = y - this.py, d = Math.hypot(ex, ey);
+            if (d < R) {
+              const k = (1 - d / R) ** 2 * this.pow;
+              dx += (ex / (d || 1)) * k * pitch * 2.6;                     // 被推開
+              thick = 1 + k * 0.9;                                          // 靠近游標的線變粗
+            }
+          }
+          const half = Math.min(pitch * 0.5, this.dark[r * cols + c] * pitch * 0.5 * thick);
+          left.push(x0 + dx - half); right.push(x0 + dx + half);
+        }
+        ctx.moveTo(left[0], 0);
+        for (let r = 1; r < rows; r++) ctx.lineTo(left[r], r * step);
+        for (let r = rows - 1; r >= 0; r--) ctx.lineTo(right[r], r * step);
+        ctx.closePath();
+      }
+      ctx.fill();
+    }
+
+    frame = () => {
+      if (!this.visible || !this.dark.length) return;
+      this.draw(performance.now());
+      if (!reduce && !document.documentElement.classList.contains('still')) requestAnimationFrame(this.frame);
+    };
+  }
+
+  document.querySelectorAll<HTMLElement>('.wave').forEach((el) => new Wave(el));
+  // 動畫開關重新打開時，讓畫布繼續動
+  document.getElementById('motion-toggle')?.addEventListener('click', () => {
+    setTimeout(() => document.querySelectorAll<HTMLElement>('.wave').forEach((el) => el.dispatchEvent(new Event('wake'))), 0);
+  });
+</script>

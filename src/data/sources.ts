@@ -31,4 +31,5 @@ export const sources: [string, string][] = [
   ['中央社〈西拉雅族7月獲政院核定 1336人已完成身分登記〉', 'https://cna.com.tw/news/ahel/202610140036.aspx'],
   ['莫那能〈恢復我們的姓名〉，收於《大學國文選：永續關懷之跨域閱讀思辨與表達》', 'https://sharing.com.tw/pdf/1LL54/%E8%A9%A6%E8%AE%80.pdf'],
   ['內政部統計處〈115年第8週內政統計通報：114年底原住民人口數62.9萬人〉（各族人口）', 'https://www.moi.gov.tw/News_Content.aspx?n=2905&s=336847'],
+  ['內政部國土測繪中心〈直轄市、縣市界線(TWD97經緯度)〉1140318版（地圖界線，政府資料開放授權條款第1版）', 'https://data.gov.tw/dataset/7442'],
 ];

@@ -3,6 +3,7 @@
 // 載入時先出現直條線網版本，再淡出成照片（像 sondaven 的載入畫面）。
 import { img } from '../lib/img';
 import { pics } from '../data/images';
+import Wave from './Wave.astro';
 const n = (id: string) => Object.keys(pics).indexOf(id) + 1;
 ---
 <section id="hero">
@@ -36,7 +37,7 @@ const n = (id: string) => Object.keys(pics).indexOf(id) + 1;
   <div class="intro band">
     <p class="kicker label">序章 prologue</p>
     <div class="land">
-      <img class="hill" src={img('hillside-lines.png')} alt={pics.hillside.alt} />
+      <Wave class="hill" gray="hillside-gray.png" fallback="hillside-lines.png" alt={pics.hillside.alt} ratio="16 / 9" pitch={8} />
       <figure class="window">
         <img src={img('clouds.jpg')} alt={pics.clouds.alt} loading="lazy" />
         <figcaption class="label zh">{pics.clouds.caption} <a href="#pic-clouds">[{n('clouds')}]</a></figcaption>
@@ -95,7 +96,7 @@ const n = (id: string) => Object.keys(pics).indexOf(id) + 1;
   .intro { padding-inline: 0; text-align: center; }
   .kicker { justify-content: center; }
   .land { position: relative; max-width: 1500px; margin: 0 auto; }
-  .hill { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .land :global(.hill) { width: 100%; }
   .window {
     position: absolute; left: 50%; top: 50%; width: min(34%, 420px); margin: 0;
     transform: translate(-50%, -54%); padding: 8px; background: var(--khaki);
