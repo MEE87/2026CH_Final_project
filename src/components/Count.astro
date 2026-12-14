@@ -42,7 +42,7 @@ import Next from './Next.astro';
           <li><button data-n={p.name} data-of={people[k].n} data-real={p.y114}>{p.name}<small class="num">{people[k].n}</small></button></li>
         ))}
       </ul>
-      <p class="tiny">{tiny.join('、')}，各自都不到1個人。人數很少，卻都有自己的名字；而且這幾族，都是2001年之後才從別族底下獨立出來、正名成功的。</p>
+      <p class="tiny">{tiny.join('、')}，各自都不到1個人。人數很少，卻都有自己的名字；而且這幾族，都是2001年起才從別族底下獨立出來、正名成功的。</p>
     </div>
 
     <div class="view" data-view="bars" hidden>
@@ -66,8 +66,8 @@ import Next from './Next.astro';
     <div class="stats">
       <div class="rv"><span class="label">share</span><b class="num">{facts.share}%</b><p>原住民占全國人口</p></div>
       <div class="rv"><span class="label">median age</span><b class="num">{facts.medianIndig}<small> / {facts.medianAll}</small></b><p>原住民年齡中位數／全體國民（歲）</p></div>
-      <div class="rv"><span class="label">taitung</span><b class="num">{facts.taitung}%</b><p>臺東縣每100人，就有38人是原住民</p></div>
-      <div class="rv"><span class="label">nantou · bunun</span><b class="num" data-count={facts.nantouBunun} data-comma>{fmt(facts.nantouBunun)}</b><p>設籍南投縣的布農族人，東埔就在這裡</p></div>
+      <div class="rv"><span class="label">five years</span><b class="num">+{facts.growth}%</b><p>2021到2025年底，原住民人口增加了 {fmt(total.y114 - total.y110)} 人</p></div>
+      <div class="rv"><span class="label">unregistered</span><b class="num" data-count={facts.unregistered} data-comma>{fmt(facts.unregistered)}</b><p>戶籍上還沒寫下自己是哪一族的人</p></div>
     </div>
     <p class="src label zh">資料：內政部統計處〈115年第8週內政統計通報〉，戶籍資料至2025年底。西拉雅族2026年才核定為第17族，不在此統計內。</p>
   </div>
