@@ -107,7 +107,11 @@ img, svg { max-width: 100%; display: block; }
 .rv.pre { opacity: 0; transform: translateY(28px); filter: blur(4px); }
 
 /* 動畫開關與系統的減少動態設定 */
-:root.still *, :root.still *::before, :root.still *::after { animation-play-state: paused !important; transition: none !important; }
+/* 關掉動畫：不是「暫停」（會把淡入、展開的東西卡在看不見的第一格），而是直接跳到最後一格 */
+:root.still *, :root.still *::before, :root.still *::after {
+  animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
 }
