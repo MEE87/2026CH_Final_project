@@ -25,16 +25,22 @@ import Quiz from '../components/Quiz.astro';
   <Header />
   <main>
     <Hero />
+    <!-- 一、事件：1987年的東埔，以及把它寫下來的人 -->
     <Dongpu />
-    <Ticker />
-    <Turn />
-    <Count />
-    <NameStepper />
-    <Timeline />
-    <Nations />
-    <FamilyNames />
-    <Places />
+    <Ticker act="interlude · 1987" words={['人間雜誌 1987.5', '記東埔挖墳抗議事件', '恢復我們的姓名', '用文字作證']} />
     <Words />
+    <!-- 二、名字是怎麼被拿走、又怎麼拿回來的 -->
+    <NameStepper />
+    <Turn />
+    <Ticker act="interlude · 1994" words={['東埔 1987', '山胞 → 原住民', '原住民 → 原住民族', '九族 → 十七族', '還我姓氏', '還我土地', '吳鳳鄉 → 阿里山鄉']} reverse />
+    <Timeline />
+    <!-- 三、三種名字：族名（與今天的族人）、地名、姓名 -->
+    <Nations />
+    <Count />
+    <Places />
+    <FamilyNames />
+    <Ticker act="interlude · 17 nations" latin words={['Amis', 'Atayal', 'Paiwan', 'Bunun', 'Puyuma', 'Rukai', 'Tsou', 'Saisiyat', 'Tao', 'Thao', 'Kavalan', 'Truku', 'Sakizaya', 'Seediq', "Hla'alua", 'Kanakanavu', 'Siraya']} />
+    <!-- 終章 -->
     <Now />
     <Quiz />
   </main>

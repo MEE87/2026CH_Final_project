@@ -1,24 +1,39 @@
 ---
-// 跑馬燈：直條紋字緩慢滑過，中間用細點分隔。內容在下一段都有完整說明，這裡只是裝飾。
-const words = ['東埔 1987', '山胞 → 原住民', '原住民 → 原住民族', '九族 → 十七族', '還我姓氏', '還我土地', '吳鳳鄉 → 阿里山鄉'];
+// 幕與幕之間的分隔跑馬燈：直條紋字緩慢滑過，前面掛一個幕次標籤。純裝飾。
+interface Props { act: string; words: string[]; latin?: boolean; reverse?: boolean }
+const { act, words, latin = false, reverse = false } = Astro.props;
 ---
-<div class="ticker" aria-hidden="true">
-  <div class="belt">
-    {[0, 1].map(() => (
-      <span>{words.map((w) => <><b>{w}</b><i>• • •</i></>)}</span>
-    ))}
+<div class:list={['ticker', { latin, reverse }]} aria-hidden="true">
+  <span class="act label">{act}</span>
+  <div class="run">
+    <div class="belt">
+      {[0, 1].map(() => (
+        <span>{words.map((w) => <><b>{w}</b><i>• • •</i></>)}</span>
+      ))}
+    </div>
   </div>
 </div>
 
 <style>
-  .ticker { background: var(--khaki); color: var(--ink); overflow: hidden; padding: 18px 0; border-block: 1px solid rgba(44, 40, 36, .35); }
+  .ticker {
+    display: flex; align-items: center; background: var(--khaki); color: var(--ink); overflow: hidden;
+    border-block: 1px solid rgba(44, 40, 36, .35);
+  }
+  .act {
+    flex: none; align-self: stretch; display: grid; place-items: center; padding: 0 22px;
+    background: var(--ink); color: var(--khaki); position: relative; z-index: 1; white-space: nowrap;
+  }
+  .run { overflow: hidden; padding: 16px 0; }
   .belt { display: flex; width: max-content; animation: run 60s linear infinite; }
+  .reverse .belt { animation-direction: reverse; }
   .belt span { flex: none; display: flex; align-items: center; white-space: nowrap; }
   .belt b {
     font: 900 clamp(34px, 5vw, 72px)/1.25 var(--zh); letter-spacing: .06em;
     color: transparent; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 3.4px);
     -webkit-background-clip: text; background-clip: text;
   }
+  .latin .belt b { font: 600 clamp(40px, 6vw, 88px)/1.2 var(--serif); letter-spacing: .04em; text-transform: uppercase; }
   .belt i { font: 400 10px var(--wide); letter-spacing: .3em; margin: 0 clamp(28px, 4vw, 64px); }
   @keyframes run { to { transform: translateX(-50%); } }
+  @media (max-width: 760px) { .act { padding: 0 12px; font-size: 9px; } }
 </style>

@@ -1,0 +1,31 @@
+---
+// 段落結尾的承接句：一句話把讀者帶到下一段，整塊都是連結。
+interface Props { href: string; no: string; label: string; text: string }
+const { href, no, label, text } = Astro.props;
+---
+<a class="next wrap rv" href={href}>
+  <span class="label">next · {no ? `${no} — ` : ''}{label}</span>
+  <span class="say">{text}</span>
+  <span class="go" aria-hidden="true">↓</span>
+</a>
+
+<style>
+  .next {
+    display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto; gap: 12px 32px; align-items: center;
+    margin-top: clamp(72px, 9vw, 130px); padding-top: 22px; border-top: var(--hair); text-decoration: none;
+  }
+  .next .label { opacity: .6; align-self: start; padding-top: 8px; }
+  .say { font: 500 clamp(20px, 2.2vw, 30px)/1.55 var(--zh); letter-spacing: .02em; }
+  .go {
+    width: 64px; height: 64px; border-radius: 50%; border: 1px solid currentColor;
+    display: grid; place-items: center; font: 300 20px var(--serif);
+    transition: transform .5s cubic-bezier(.2,.7,.2,1), background .3s, color .3s;
+  }
+  .next:hover .go { transform: translateY(6px); background: var(--ink); color: var(--khaki); border-color: var(--ink); }
+  :global(.dark) .next:hover .go { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
+  @media (max-width: 760px) {
+    .next { grid-template-columns: minmax(0, 1fr) auto; }
+    .next .label { grid-column: 1 / -1; padding: 0; }
+    .go { width: 48px; height: 48px; }
+  }
+</style>

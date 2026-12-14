@@ -12,10 +12,11 @@ const books = [
     body: '詩從「生番」被改稱「山地同胞」寫起，寫名字在身分證表格裡沉沒，寫族人在工地鷹架、礦坑與漁船之間漂流；最後把「不再在自己的土地上流浪」和「恢復姓名與尊嚴」綁在一起。詩題本身，就是正名運動的訴求。',
   },
 ];
+import Next from './Next.astro';
 ---
 <section id="words" class="band dark">
   <div class="wrap">
-    <p class="kicker label">chapter six — testimony</p>
+    <p class="kicker label">chapter 02 — testimony</p>
     <div class="title">
       <div>
         <h2 class="giant rv">用文字作證</h2>
@@ -36,6 +37,7 @@ const books = [
       ))}
     </div>
   </div>
+  <Next href="#names" no="03" label="named by others" text="莫那能要「恢復」的姓名，是怎麼失去的？得從四百年前說起。" />
 </section>
 
 <style>

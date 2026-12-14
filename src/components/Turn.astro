@@ -5,10 +5,11 @@ const facts = [
   { n: 1994, pre: 'aug. 1', label: '「山胞」改為「原住民」', text: '8月1日，憲法增修條文把「山胞」改為「原住民」。這一天後來成為原住民族日。' },
   { n: 17, pre: 'up to', label: '政府認定的原住民族', text: '到2026年，政府認定的原住民族從9族增加到17族，還有8個平埔族群在等審議。' },
 ];
+import Next from './Next.astro';
 ---
-<section id="turn" class="band">
+<section id="turn" class="band dark">
   <div class="wrap">
-    <p class="kicker label">turning point</p>
+    <p class="kicker label">chapter 04 — turning point, 1994</p>
     <h2 class="giant rv">東埔之後第七年，<br />「山胞」從憲法裡消失了。</h2>
     <div class="grid">
       {facts.map((f) => (
@@ -20,15 +21,16 @@ const facts = [
       ))}
     </div>
   </div>
+  <Next href="#timeline" no="05" label="chronology" text="這七年不是突然發生的。從1983年一份學生刊物開始，看正名怎麼一步步走過來。" />
 </section>
 
 <style>
-  .giant { color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px); }
-  .fact { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .fact { border-top: var(--hair); padding-top: 22px; }
   .top { display: flex; align-items: baseline; gap: 10px; margin: 0; }
   .top b { font-size: clamp(64px, 7.4vw, 112px); line-height: 1; font-weight: 400; }
   .fact .label.zh { margin: 6px 0 18px; }
-  .text { margin: 0; color: #3b352f; }
+  .text { margin: 0; color: var(--pale); }
+  .top b { color: #e6dac4; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>

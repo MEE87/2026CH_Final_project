@@ -4,12 +4,13 @@ const start = 1994;
 const initial = nations.filter((n) => n.year >= 0 && n.year <= start).length;
 import { img } from '../lib/img';
 import { pics } from '../data/images';
+import Next from './Next.astro';
 ---
 <section id="nations" class="band">
   <img class="field" src={img('tags-lines.png')} alt="" loading="lazy" />
 
   <div class="wrap inner">
-    <p class="kicker label">chapter three — nations</p>
+    <p class="kicker label">chapter 06 — 族名 nations</p>
     <div class="top">
       <div class="rv">
         <h2 class="giant">從「九族」<br />到十七族</h2>
@@ -35,6 +36,7 @@ import { pics } from '../data/images';
     </ul>
     <p class="legend">深色吊牌：該年已獲中央政府認定。晃動、淺色的吊牌：該年剛獲認定。直條紋虛線吊牌：已依《平埔原住民族群身分法》提出民族核定申請，審議中（至2026年12月）。洪雅族目前尚未提出申請。<br />背景：<a href="#pic-tags">{pics.tags.caption} [{Object.keys(pics).indexOf('tags') + 1}]</a></p>
   </div>
+  <Next href="#count" no="07" label="census" text="每一個被認定的族名背後，今天有多少人？" />
 </section>
 
 <style>

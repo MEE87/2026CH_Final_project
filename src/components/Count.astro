@@ -9,10 +9,11 @@ const max = Math.max(...pop.map((p) => p.y114));
 const grow = pop.map((p) => ({ ...p, pct: ((p.y114 - p.y110) / p.y110) * 100 }));
 const gmax = Math.max(...grow.map((p) => Math.abs(p.pct)));
 const tiny = people.filter((p) => p.n === 0).map((p) => p.name);
+import Next from './Next.astro';
 ---
 <section id="count" class="band dark">
   <div class="wrap">
-    <p class="kicker label">chapter — census 2025</p>
+    <p class="kicker label">chapter 07 — 族人 census 2025</p>
     <div class="head">
       <h2 class="giant rv">如果原住民<br />只有<span class="num big" data-count="100">100</span>個人</h2>
       <div class="rv">
@@ -70,6 +71,7 @@ const tiny = people.filter((p) => p.n === 0).map((p) => p.name);
     </div>
     <p class="src label zh">資料：內政部統計處〈115年第8週內政統計通報〉，戶籍資料至2025年底。西拉雅族2026年才核定為第17族，不在此統計內。</p>
   </div>
+  <Next href="#places" no="08" label="place names" text="人有了名字，土地也要。" />
 </section>
 
 <style>

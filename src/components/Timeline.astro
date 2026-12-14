@@ -4,12 +4,13 @@ import { img } from '../lib/img';
 import { pics } from '../data/images';
 const keys = Object.keys(tags) as Tag[];
 const count = (k?: Tag) => events.filter((e) => !k || e.tag === k).length;
+import Next from './Next.astro';
 ---
 <section id="timeline" class="band dark">
   <img class="ridge" src={img('ridge-lines.png')} alt="" loading="lazy" />
   <a class="cr label zh" href="#pic-ridge">背景：{pics.ridge.caption} [{Object.keys(pics).indexOf('ridge') + 1}]</a>
   <div class="wrap">
-    <p class="kicker label">chronology 1983 — 2026</p>
+    <p class="kicker label">chapter 05 — chronology 1983 — 2026</p>
     <div class="head rv">
       <h2 class="giant">正名運動<br />時間軸</h2>
       <span class="range num">1983 — 2026</span>
@@ -35,6 +36,7 @@ const count = (k?: Tag) => events.filter((e) => !k || e.tag === k).length;
       ))}
     </div>
   </div>
+  <Next href="#nations" no="06" label="nations" text="正名不只一種。先看最大的那一個：一個民族，叫什麼名字。" />
 </section>
 
 <style>
