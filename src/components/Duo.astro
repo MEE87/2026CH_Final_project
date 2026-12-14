@@ -1,0 +1,33 @@
+---
+// 「線稿 → 照片」圖框：先顯示直條線網版本，捲到畫面中時照片由下往上浮現，
+// 模仿 sondaven.com 圖片在線條與照片之間切換的效果。
+import { pics } from '../data/images';
+import { img } from '../lib/img';
+interface Props { id: keyof typeof pics; ratio?: string; class?: string; photo?: boolean }
+const { id, ratio = '4 / 3', class: cls, photo = true } = Astro.props;
+const p = pics[id];
+const n = Object.keys(pics).indexOf(id) + 1;
+---
+<figure class:list={['duo', cls]} style={`--ratio:${ratio}`}>
+  <div class="box">
+    <img class="lines" src={img(`${p.id}-lines.png`)} alt={photo ? '' : p.alt} loading="lazy" decoding="async" />
+    {photo && <img class="photo" src={img(`${p.id}.jpg`)} alt={p.alt} loading="lazy" decoding="async" />}
+  </div>
+  <figcaption><span class="label">fig. {String(n).padStart(2, '0')}</span><span>{p.caption}</span><a href={`#pic-${p.id}`} aria-label="看圖片來源">[{n}]</a></figcaption>
+</figure>
+
+<style>
+  .duo { margin: 0; }
+  .box { position: relative; aspect-ratio: var(--ratio); overflow: hidden; }
+  .box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo { clip-path: inset(100% 0 0 0); transition: clip-path 1.6s cubic-bezier(.7,0,.2,1) .25s; }
+  :global(.duo.in) .photo { clip-path: inset(0 0 0 0); }
+  .box:hover .photo { clip-path: inset(0 0 100% 0); transition-delay: 0s; transition-duration: .9s; }
+  figcaption {
+    display: flex; gap: 12px; align-items: baseline; margin-top: 10px;
+    font: 400 13px/1.6 var(--sans); letter-spacing: .04em; opacity: .85;
+  }
+  figcaption a { margin-left: auto; text-decoration: none; font: 500 13px var(--serif); }
+  figcaption a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .photo { clip-path: none; } }
+</style>

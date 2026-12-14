@@ -1,0 +1,150 @@
+---
+// 隨堂小考：題目都出自本頁內容。一次一題，答完給解說，最後蓋章。
+const qs = [
+  { q: '1987年3月1日，東埔的布農族墓地被挖開時，多數族人正在做什麼？', a: ['在田裡工作', '在教堂做禮拜', '參加豐年祭', '到臺北抗議'], k: 1, why: '那天是星期日上午，族人大多在教堂。工程就在沒有家屬在場的情況下進行。' },
+  { q: '1994年憲法增修條文，把哪個稱呼改成了「原住民」？', a: ['高砂族', '番', '山胞', '平埔族'], k: 2, why: '「山胞」是1947年起的官方稱呼。8月1日改名這天，後來成為原住民族日。' },
+  { q: '高雄市那瑪夏區，舊名是什麼？', a: ['吳鳳鄉', '三民鄉', '三地門鄉', '信義鄉'], k: 1, why: '1957年依「三民主義」命名為三民鄉，2008年改回 Namasia。吳鳳鄉則是阿里山鄉的舊名。' },
+  { q: '雅美（達悟）族「親從子名制」裡，第一個孩子出生後，父親會被稱為？', a: ['夏本', '夏曼', '希'], k: 1, why: '例如孩子叫藍波安，父親就成了「夏曼・藍波安」，祖父則是「夏本・藍波安」。' },
+  { q: '2026年7月被行政院核定、成為第17族的是？', a: ['巴宰族', '凱達格蘭族', '西拉雅族', '馬卡道族'], k: 2, why: '西拉雅族經過釋憲與修法，成為第17族；另外8個平埔族群仍在等待核定。' },
+  { q: '2025年底，人口最多的原住民族是？', a: ['泰雅族', '布農族', '排灣族', '阿美族'], k: 3, why: '阿美族 234,661 人，占原住民人口37.3%；排灣族、泰雅族分居二、三。' },
+];
+---
+<section id="quiz" class="band">
+  <div class="wrap">
+    <p class="kicker label">pop quiz — 隨堂小考</p>
+    <div class="grid">
+      <div>
+        <h2 class="giant rv">讀完了？<br />考考你。</h2>
+        <p class="lede rv">六題，題目都在這一頁裡。答錯不扣分，只會告訴你答案。</p>
+        <div class="score rv"><span class="label">score</span><b class="num"><span id="qz-score">0</span><i>/</i>{qs.length}</b></div>
+      </div>
+
+      <div class="card" id="qz" data-qs={JSON.stringify(qs)}>
+        <div class="top"><span class="label" id="qz-no">question 01 / 0{qs.length}</span><span class="track"><i id="qz-bar"></i></span></div>
+        <h3 id="qz-q">{qs[0].q}</h3>
+        <ol class="opts" id="qz-opts">
+          {qs[0].a.map((t, i) => <li><button data-i={i}><span class="mark">{'ABCD'[i]}</span>{t}</button></li>)}
+        </ol>
+        <p class="why" id="qz-why" hidden></p>
+        <div class="foot">
+          <button class="pill" id="qz-next" hidden>下一題</button>
+        </div>
+
+        <div class="done" id="qz-done" hidden>
+          <div class="stamp"><span class="num" id="qz-final">0</span><small>/ {qs.length}</small></div>
+          <p id="qz-msg"></p>
+          <button class="pill" id="qz-again">再考一次</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 100px); align-items: start; }
+  .score { display: flex; align-items: baseline; gap: 16px; margin-top: 30px; border-top: 1px solid var(--ink); padding-top: 14px; }
+  .score b { font-size: clamp(64px, 7vw, 104px); line-height: 1; font-weight: 400; }
+  .score i { font-style: normal; opacity: .4; margin: 0 6px; font-size: .6em; }
+
+  .card { background: var(--ink); color: var(--khaki); padding: clamp(24px, 3.4vw, 44px); min-height: 520px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .top .label { opacity: .65; white-space: nowrap; }
+  .track { flex: 1; height: 1px; background: rgba(168, 148, 116, .3); }
+  .track i { display: block; height: 100%; width: 0; background: var(--khaki); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+  h3 { font: 600 clamp(21px, 2.1vw, 28px)/1.5 var(--zh); margin: 28px 0 22px; color: #e6dac4; letter-spacing: .02em; }
+  h3.in, .opts.in { animation: fade .5s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateX(16px); } }
+  .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .opts button {
+    width: 100%; display: flex; align-items: center; gap: 16px; text-align: left; min-height: 54px; padding: 8px 16px 8px 8px;
+    background: none; border: 1px solid rgba(168, 148, 116, .35); color: var(--khaki); font: 500 16px var(--zh);
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .mark { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font: 700 10px var(--wide); }
+  .opts button:hover:not(:disabled) { border-color: var(--khaki); background: rgba(168, 148, 116, .08); }
+  .opts button:disabled { cursor: default; }
+  .opts .right { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
+  .opts .right .mark { background: var(--ink); color: var(--khaki); border-color: var(--ink); }
+  .opts .wrong { opacity: .5; text-decoration: line-through 1px; }
+  .opts .wrong .mark { text-decoration: none; }
+  .opts .shake { animation: shake .4s ease; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .why { margin: 20px 0 0; padding-left: 16px; border-left: 1px solid var(--khaki); color: var(--pale); font-size: 15px; animation: fade .5s ease both; }
+  .why b { color: #e6dac4; }
+  .foot { margin-top: auto; padding-top: 22px; display: flex; justify-content: flex-end; }
+
+  .done { position: absolute; inset: 0; background: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; gap: 18px; }
+  .done[hidden] { display: none; }
+  .stamp {
+    width: 200px; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--khaki); outline: 1px solid var(--khaki); outline-offset: 6px;
+    display: grid; place-items: center; align-content: center; animation: stamp .7s cubic-bezier(.2,.9,.25,1.4) both;
+  }
+  .stamp .num { font-size: 96px; line-height: .9; color: #e6dac4; }
+  .stamp small { font: 400 20px var(--serif); opacity: .7; }
+  @keyframes stamp { from { transform: scale(1.6) rotate(-14deg); opacity: 0; } }
+  .done p { font: 500 clamp(18px, 1.8vw, 22px)/1.7 var(--zh); max-width: 22em; margin: 0; color: #e6dac4; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .card { min-height: 560px; } }
+</style>
+
+<script>
+  interface Q { q: string; a: string[]; k: number; why: string }
+  const box = document.getElementById('qz')!;
+  const qs: Q[] = JSON.parse(box.dataset.qs!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const no = $('qz-no'), bar = $('qz-bar'), qEl = $('qz-q'), opts = $('qz-opts'), why = $('qz-why');
+  const next = $('qz-next'), done = $('qz-done'), scoreEl = $('qz-score');
+  let i = 0, score = 0;
+
+  const render = () => {
+    const q = qs[i];
+    no.textContent = `question ${String(i + 1).padStart(2, '0')} / ${String(qs.length).padStart(2, '0')}`;
+    bar.style.width = `${(i / qs.length) * 100}%`;
+    qEl.textContent = q.q;
+    opts.innerHTML = '';
+    q.a.forEach((t, k) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.dataset.i = String(k);
+      b.innerHTML = `<span class="mark">${'ABCD'[k]}</span>`;
+      b.append(t);
+      li.append(b);
+      opts.append(li);
+    });
+    [qEl, opts].forEach((el) => { el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); });
+    why.hidden = true;
+    next.hidden = true;
+  };
+
+  opts.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    if (!b || b.disabled) return;
+    const q = qs[i];
+    const pick = Number(b.dataset.i);
+    const all = [...opts.querySelectorAll<HTMLButtonElement>('button')];
+    all.forEach((x) => (x.disabled = true));
+    all[q.k].classList.add('right');
+    if (pick === q.k) { score++; scoreEl.textContent = String(score); }
+    else { b.classList.add('wrong', 'shake'); }
+    why.innerHTML = `<b>${pick === q.k ? '答對了。' : '答案是「' + q.a[q.k] + '」。'}</b>${q.why}`;
+    why.hidden = false;
+    next.textContent = i === qs.length - 1 ? '看成績' : '下一題';
+    next.hidden = false;
+    bar.style.width = `${((i + 1) / qs.length) * 100}%`;
+  });
+
+  next.addEventListener('click', () => {
+    if (i < qs.length - 1) { i++; render(); return; }
+    $('qz-final').textContent = String(score);
+    $('qz-msg').textContent =
+      score === qs.length ? '全對。你已經可以替這一頁當導覽員了。'
+      : score >= 4 ? '很不錯。剩下的答案，往上捲就找得到。'
+      : '沒關係，名字本來就不容易記，更何況是被改過好幾次的名字。';
+    done.hidden = false;
+  });
+
+  $('qz-again').addEventListener('click', () => {
+    i = 0; score = 0; scoreEl.textContent = '0';
+    done.hidden = true;
+    render();
+  });
+</script>

@@ -1,16 +1,22 @@
 ---
+import { img } from '../lib/img';
+import { pics } from '../data/images';
 const facts = [
   { big: '停車場', text: '1987年鄉長說「永不遷移」的東埔墓地，如今是溫泉區的停車場。遷葬後的族人和東光部落共用墓園，空間不夠用。' },
   { big: '1336', count: 1336, text: '西拉雅族在2026年7月30日由行政院核定，成為第17族。8月13日開放登記，到9月底有1萬2178人申請登載名冊，其中1336人完成身分登記。' },
   { big: '8', count: 8, text: '噶哈巫、巴宰、道卡斯、大武壠、拍瀑拉、馬卡道、巴布薩、凱達格蘭，仍在等待民族核定。平埔族群的政治參與、福利等權益，還要3年內修法補上。' },
 ];
 ---
-<section id="now" class="band">
+<section id="now" class="band dark">
+  <div class="sky" aria-hidden="true"><img src={img('clouds-lines.png')} alt="" loading="lazy" /></div>
   <div class="wrap">
-    <h2 class="huge rv">正名，<br />還在路上。</h2>
+    <p class="kicker label">epilogue</p>
+    <h2 class="huge stripe rv">正名，<br />還在路上。</h2>
+    <a class="cr label zh" href="#pic-clouds">背景：{pics.clouds.caption}（轉成直條線） [{Object.keys(pics).indexOf('clouds') + 1}]</a>
     <div class="grid">
       {facts.map((f) => (
         <div class="fact rv">
+          <span class="label">fact</span>
           {f.count !== undefined
             ? <b class="num" data-count={f.count}>{f.big}</b>
             : <b class="word">{f.big}</b>}
@@ -23,14 +29,27 @@ const facts = [
 </section>
 
 <style>
-  #now { background: var(--rust); color: var(--cream); }
-  .huge { font: 900 clamp(64px, 13vw, 200px)/.98 var(--zh); letter-spacing: -.03em; color: var(--cream); }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(36px, 5vw, 64px); }
-  .fact { background: var(--plum); border-radius: var(--radius); padding: 24px; }
-  .fact b { display: block; line-height: 1; color: var(--sand); }
-  .fact .num { font-size: clamp(56px, 7vw, 96px); font-weight: 400; }
-  .fact .word { font: 900 clamp(48px, 5.6vw, 76px)/1.05 var(--zh); }
-  .fact p { margin: 16px 0 0; }
-  .end { font: 900 clamp(22px, 2.6vw, 32px)/1.55 var(--zh); margin-top: clamp(40px, 6vw, 72px); max-width: 28em; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+#now { overflow: hidden; }
+  .sky { position: absolute; inset: 0 0 auto; height: min(90vh, 900px); pointer-events: none; mask-image: linear-gradient(180deg, #000 40%, transparent); }
+  .sky img { width: 100%; height: 100%; object-fit: cover; opacity: .7; }
+  .wrap { position: relative; }
+  .kicker { justify-content: center; }
+  .huge {
+    --c: #e6dac4; text-align: center;
+    font: 900 clamp(64px, 12.5vw, 200px)/1.02 var(--zh); letter-spacing: .04em;
+    padding: clamp(40px, 8vw, 140px) 0 clamp(20px, 3vw, 40px);
+  }
+  .cr { display: block; text-align: center; text-decoration: none; opacity: .65; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(64px, 9vw, 140px); }
+  .fact { border-top: 1px solid rgba(168, 148, 116, .5); padding-top: 20px; }
+  .fact .label { opacity: .6; }
+  .fact b { display: block; line-height: 1; margin-top: 10px; color: #e6dac4; }
+  .fact .num { font-size: clamp(64px, 7vw, 104px); font-weight: 400; }
+  .fact .word { font: 600 clamp(48px, 5.4vw, 80px)/1.05 var(--zh); }
+  .fact p { margin: 20px 0 0; color: var(--pale); }
+  .end {
+    font: 500 clamp(22px, 2.5vw, 34px)/1.7 var(--zh); text-align: center; letter-spacing: .03em;
+    margin: clamp(72px, 9vw, 140px) auto 0; max-width: 26em; color: #e6dac4;
+  }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .sky { height: 520px; } }
 </style>

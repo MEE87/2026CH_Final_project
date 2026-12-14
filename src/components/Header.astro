@@ -1,62 +1,107 @@
 ---
+// 頁首：左「選單」、中間字標、右邊膠囊按鈕，排法照 sondaven.com。
 const links = [
-  ['#dongpu', '東埔'], ['#names', '被命名'], ['#timeline', '時間軸'], ['#nations', '族名'],
-  ['#mynames', '姓名'], ['#places', '地名'], ['#words', '文字'], ['#now', '現在'],
+  ['#dongpu', '東埔', 'Dongpu'], ['#count', '100個人', 'Census'], ['#names', '被命名', 'Named'], ['#timeline', '時間軸', 'Timeline'],
+  ['#nations', '族名', 'Nations'], ['#mynames', '姓名', 'Names'], ['#places', '地名', 'Places'],
+  ['#words', '文字', 'Words'], ['#now', '現在', 'Now'], ['#quiz', '小考', 'Quiz'],
 ];
 ---
-<header class="top">
-  <a class="logo" href="#hero" aria-label="回到頁首">
-    <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 38 L20 12 L32 26 L44 6 L62 38Z" fill="currentColor"/></svg>
-    <b>還我名字</b>
-  </a>
-  <nav data-nav aria-label="章節">
-    {links.map(([href, label]) => <a href={href}>{label}</a>)}
-  </nav>
-  <a class="cta" href="#sources">資料來源</a>
+<header class="top" id="top">
+  <button class="menu" id="menu-btn" aria-expanded="false" aria-controls="menu">
+    <span class="burger" aria-hidden="true"><i></i><i></i></span><span class="label">章節 menu</span>
+  </button>
+  <a class="logo" href="#hero" aria-label="回到頁首">還我名字</a>
+  <div class="right">
+    <span class="label yrs">1987 — 2026</span>
+    <a class="pill" href="#sources">資料來源</a>
+  </div>
   <div class="bar" id="progress"></div>
 </header>
 
+<nav class="dark" id="menu" data-nav aria-label="章節" hidden>
+  <ol>
+    {links.map(([href, label, en], i) => (
+      <li><a href={href}><span class="label">{String(i + 1).padStart(2, '0')} — {en}</span><b>{label}</b></a></li>
+    ))}
+  </ol>
+  <p class="label">還我名字：臺灣原住民族正名史</p>
+</nav>
+
 <style>
   .top {
-    position: sticky; top: 0; z-index: 40;
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
-    margin: 0 calc(-1 * var(--frame)); padding-top: var(--frame);
-    background: var(--sand); border-bottom: var(--line);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: 14px max(2.4vw, 16px); color: var(--ink);
+    transition: background .4s, color .4s, padding .4s;
   }
+  .top.solid { background: color-mix(in srgb, var(--khaki) 88%, transparent); backdrop-filter: blur(8px); padding-block: 10px; }
+  .top.over-dark { color: var(--khaki); }
+  .top.solid.over-dark { background: color-mix(in srgb, var(--ink) 88%, transparent); }
+  .menu { display: flex; align-items: center; gap: 14px; background: none; border: 0; padding: 8px 0; justify-self: start; }
+  .burger { display: grid; gap: 6px; width: 26px; }
+  .burger i { height: 1px; background: currentColor; transition: transform .35s; }
+  .menu[aria-expanded="true"] .burger i:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu[aria-expanded="true"] .burger i:last-child { transform: translateY(-3.5px) rotate(-45deg); }
   .logo {
-    display: flex; align-items: center; gap: 10px; padding: 0 20px 0 28px; text-decoration: none;
-    border-right: var(--line);
+    font: 900 clamp(18px, 1.8vw, 24px)/1 var(--zh); letter-spacing: .42em; text-decoration: none;
+    padding-left: .42em;
   }
-  .logo svg { width: 34px; color: var(--plum); }
-  .logo b { font: 900 18px var(--zh); white-space: nowrap; }
-  nav {
-    display: flex; justify-content: flex-end; gap: 2px; overflow-x: auto; scrollbar-width: none;
-    padding: 0 10px;
-  }
-  nav::-webkit-scrollbar { display: none; }
-  nav a {
-    flex: none; padding: 18px 10px; text-decoration: none; font: 700 16px var(--zh);
-    position: relative;
-  }
-  nav a::after {
-    content: ""; position: absolute; left: 10px; right: 10px; bottom: 12px; height: 3px;
-    background: var(--rust); transform: scaleX(0); transform-origin: left; transition: transform .3s;
-  }
-  nav a:hover::after, nav a.on::after { transform: scaleX(1); }
-  .cta {
-    display: flex; align-items: center; padding: 0 26px 0 22px; text-decoration: none;
-    background: var(--rust); color: var(--cream); font: 900 16px var(--zh); white-space: nowrap;
-    border-left: var(--line); transition: background .25s;
-  }
-  .cta:hover { background: var(--plum); }
+  .right { justify-self: end; display: flex; align-items: center; gap: 22px; }
+  .top.over-dark .pill { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
   .bar {
-    position: absolute; left: 0; right: 0; bottom: -2px; height: 4px; background: var(--rust);
-    transform: scaleX(0); transform-origin: left;
+    position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: left; opacity: .6;
   }
+
+  #menu {
+    position: fixed; inset: 0; z-index: 45; padding: 110px max(5vw, 20px) 40px;
+    display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+    animation: drop .55s cubic-bezier(.7,0,.2,1);
+  }
+  #menu[hidden] { display: none; }
+  @keyframes drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  #menu ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 5vw; }
+  #menu li { border-top: var(--hair); }
+  #menu a { display: flex; flex-direction: column; padding: 14px 0 18px; text-decoration: none; }
+  #menu b { font: 600 clamp(30px, 4.4vw, 60px)/1.1 var(--zh); letter-spacing: .06em; transition: transform .35s, opacity .35s; }
+  #menu .label { opacity: .6; }
+  #menu a:hover b, #menu a.on b { transform: translateX(14px); }
+  #menu a.on .label { opacity: 1; }
+  #menu > p { margin: 40px 0 0; opacity: .6; }
+
   @media (max-width: 760px) {
-    .logo b { display: none; }
-    .logo { padding: 0 12px 0 20px; }
-    .cta { padding: 0 16px; }
-    nav { justify-content: flex-start; }
+    .yrs, .menu .label { display: none; }
+    .logo { letter-spacing: .2em; padding-left: .2em; }
+    .pill { padding: 0 12px; font-size: 13px; }
+    #menu ol { grid-template-columns: 1fr; }
   }
 </style>
+
+<script>
+  const btn = document.getElementById('menu-btn')!;
+  const menu = document.getElementById('menu')!;
+  const top = document.getElementById('top')!;
+  const set = (open: boolean) => {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    top.classList.toggle('over-dark', open || overDark());
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => set(menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+
+  // 頁首底下是深色段落時，字改成卡其色；離開首屏後加上半透明底。
+  const darks = [...document.querySelectorAll<HTMLElement>('main .dark, #hero .low, #sources, footer')];
+  const overDark = () => darks.some((el) => {
+    const r = el.getBoundingClientRect();
+    return r.top <= 40 && r.bottom > 40;
+  });
+  const update = () => {
+    if (!menu.hidden) return;
+    top.classList.toggle('solid', scrollY > innerHeight * 0.9);
+    top.classList.toggle('over-dark', overDark());
+  };
+  addEventListener('tick', update);
+  update();
+</script>

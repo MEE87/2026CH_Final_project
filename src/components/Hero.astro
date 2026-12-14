@@ -1,128 +1,121 @@
 ---
-// 開場：1987 年 3 月 1 日清晨的東埔山坡插畫，下面接巨大的日期。
-const graves = [
-  [700, 398, 'stone'], [800, 382, 'cross'], [870, 360, 'stone', 'tip1'],
-  [944, 340, 'cross'], [1015, 315, 'stone', 'tip2'], [1086, 296, 'cross'], [1160, 275, 'stone'],
-] as const;
+// 首屏：滿版照片＋直條紋巨字＋右側數據＋左下襯線字＋右下圓形按鈕，版面照 sondaven.com。
+// 載入時先出現直條線網版本，再淡出成照片（像 sondaven 的載入畫面）。
+import { img } from '../lib/img';
+import { pics } from '../data/images';
+const n = (id: string) => Object.keys(pics).indexOf(id) + 1;
 ---
 <section id="hero">
-  <div class="art">
-    <svg viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img"
-      aria-label="插畫：清晨的東埔山坡。右上方是正在響鐘的教會，山坡上是墓碑，左邊一台挖土機正在挖掘。">
-      <rect width="1440" height="640" fill="#b5452c" />
-      <circle cx="1010" cy="190" r="64" fill="#dbc4a2" />
-      <g class="cloud c1" fill="#c45a3e">
-        <rect x="60" y="130" width="340" height="44" rx="22" />
-        <circle cx="170" cy="128" r="42" /><circle cx="255" cy="112" r="58" /><circle cx="330" cy="134" r="34" />
-      </g>
-      <g class="cloud c2" fill="#c45a3e">
-        <rect x="560" y="80" width="300" height="38" rx="19" />
-        <circle cx="650" cy="78" r="36" /><circle cx="725" cy="66" r="48" /><circle cx="800" cy="84" r="28" />
-      </g>
-      <g class="cloud c3" fill="#c96248">
-        <rect x="1150" y="150" width="260" height="34" rx="17" />
-        <circle cx="1230" cy="148" r="32" /><circle cx="1300" cy="136" r="42" />
-      </g>
-      <path d="M0 330 L160 250 L300 300 L470 190 L620 280 L780 200 L960 290 L1120 210 L1300 280 L1440 230 V640 H0Z" fill="#82402f" />
-      <path d="M470 190 L520 222 L500 246Z M780 200 L830 232 L808 252Z M1120 210 L1170 240 L1150 262Z" fill="#9a4d37" />
-      <path d="M0 400 L200 320 L380 370 L560 300 L760 360 L940 300 L1120 350 L1300 320 L1440 340 V640 H0Z" fill="#4f3532" />
-      <path d="M0 470 C300 400 600 430 800 380 C1000 330 1150 250 1440 230 V640 H0Z" fill="#2e1b28" />
-      <path d="M800 380 C1000 330 1150 250 1440 230 V256 C1180 270 1020 350 810 398Z" fill="#43293a" />
+  <div class="scene">
+    <img class="bg photo" src={img('hero.jpg')} alt={pics.hero.alt} fetchpriority="high" />
+    <img class="bg lines" src={img('hero-lines.png')} alt="" />
+    <div class="shade" aria-hidden="true"></div>
 
-      <!-- 教會 -->
-      <g>
-        <rect x="1210" y="190" width="96" height="66" fill="#dbc4a2" />
-        <path d="M1200 192 L1258 148 L1316 192Z" fill="#b5452c" />
-        <rect x="1248" y="118" width="20" height="40" fill="#dbc4a2" />
-        <rect x="1255" y="90" width="6" height="30" fill="#dbc4a2" /><rect x="1245" y="98" width="26" height="6" fill="#dbc4a2" />
-        <g class="bell"><path d="M1248 186 q10 -24 20 0Z" fill="#f3e6d3" /></g>
-        <rect x="1248" y="218" width="20" height="38" rx="2" fill="#2e1b28" />
-        <rect x="1222" y="210" width="14" height="16" fill="#2e1b28" /><rect x="1280" y="210" width="14" height="16" fill="#2e1b28" />
-        <text x="1222" y="300">教會</text>
-      </g>
+    <div class="head">
+      <p class="label">原住民族正名史 — Rectification of names</p>
+      <h1 class="stripe">還我名字</h1>
+    </div>
 
-      <!-- 墓地 -->
-      <g fill="#dbc4a2">
-        {graves.map(([x, y, kind, tip]) => (
-          <g class={`grave ${tip ?? ''}`}>
-            {kind === 'stone'
-              ? <rect x={x - 11} y={y - 34} width="22" height="34" rx="10" />
-              : <><rect x={x - 3} y={y - 40} width="7" height="40" /><rect x={x - 13} y={y - 30} width="27" height="7" /></>}
-          </g>
-        ))}
-      </g>
-      <text x="820" y="450">東埔第二號公墓</text>
+    <div class="stats">
+      <div><p><span class="label">from</span><b class="num">9</b><span class="label zh">族</span></p><span class="label zh">1994年政府認定</span></div>
+      <div><p><span class="label">to</span><b class="num">17</b><span class="label zh">族</span></p><span class="label zh">2026年政府認定</span></div>
+    </div>
 
-      <!-- 被挖開的土 -->
-      <path d="M440 548 C490 492 570 492 620 548Z" fill="#4f3532" />
-      <path d="M470 520 l12 -6 8 10 -10 6Z M560 512 l10 -4 6 12 -12 2Z" fill="#82402f" />
-
-      <!-- 挖土機 -->
-      <g>
-        <rect x="110" y="528" width="310" height="44" rx="22" fill="#4f3532" />
-        {[140, 205, 265, 325, 390].map((cx) => <circle cx={cx} cy="550" r="12" fill="#dbc4a2" />)}
-        <rect x="150" y="410" width="210" height="118" rx="12" fill="#dbc4a2" />
-        <rect x="262" y="426" width="78" height="58" rx="6" fill="#2e1b28" />
-        <rect x="150" y="496" width="210" height="12" fill="#c9ae87" />
-        <g class="arm">
-          <path d="M340 430 L478 322" stroke="#dbc4a2" stroke-width="26" stroke-linecap="round" />
-          <path d="M478 322 L528 468" stroke="#c9ae87" stroke-width="20" stroke-linecap="round" />
-          <path d="M508 462 l50 12 -12 40 -50 -12Z" fill="#4f3532" />
-        </g>
-        <text x="150" y="608">挖土機</text>
-      </g>
-    </svg>
+    <div class="low">
+      <p class="date"><span class="num">1987.3.1</span><span>星期日上午，東埔。</span></p>
+      <a class="ring on-dark" href="#dongpu">看事件經過 ↓</a>
+      <dl class="meta">
+        <div><dt class="label zh"><span class="chip">南投縣信義鄉</span></dt><dd class="label zh">東埔村</dd></div>
+        <div><dt class="label zh">族群</dt><dd class="label zh"><span class="chip">布農族 Bunun</span></dd></div>
+        <div><dt class="label zh">時間</dt><dd class="label zh"><span class="chip">1987 — 2026</span></dd></div>
+        <div class="cr"><dd class="label zh"><a href="#pic-hero">照片 [{n('hero')}]：{pics.hero.caption}</a></dd></div>
+      </dl>
+    </div>
   </div>
 
-  <div class="intro">
-    <h1><span class="num date">1987.3.1</span><span class="sub">星期日上午，東埔。</span></h1>
-    <p class="lede">南投縣信義鄉東埔村的布農族人，大多在教堂做禮拜。山坡上那片從日本時代就在使用的墓地，在沒有通知家屬的情況下，被挖開了。</p>
-    <p class="lede">這一天，成了臺灣原住民族走上街頭、要回自己名字的起點之一。</p>
-    <a class="go" href="#dongpu">看事件經過 <i aria-hidden="true">↓</i></a>
+  <div class="intro band">
+    <p class="kicker label">序章 prologue</p>
+    <div class="land">
+      <img class="hill" src={img('hillside-lines.png')} alt={pics.hillside.alt} />
+      <figure class="window">
+        <img src={img('clouds.jpg')} alt={pics.clouds.alt} loading="lazy" />
+        <figcaption class="label zh">{pics.clouds.caption} <a href="#pic-clouds">[{n('clouds')}]</a></figcaption>
+      </figure>
+      <a class="cr label zh" href="#pic-hillside">背景：{pics.hillside.caption} [{n('hillside')}]</a>
+    </div>
+    <div class="wrap cols">
+      <p class="lede rv">南投縣信義鄉東埔村的布農族人，大多在教堂做禮拜。山坡上那片從日本時代就在使用的墓地，在沒有通知家屬的情況下，被挖開了。</p>
+      <p class="lede rv">這一天，成了臺灣原住民族走上街頭、要回自己名字的起點之一。</p>
+    </div>
   </div>
 </section>
 
 <style>
-  .art { margin: 0 calc(-1 * var(--frame)); height: clamp(320px, 62vh, 640px); background: var(--rust); overflow: hidden; }
-  .art svg { width: 100%; height: 100%; display: block; }
-  text { font: 700 22px var(--zh); fill: var(--cream); }
-
-  .cloud { animation: drift 26s ease-in-out infinite alternate; }
-  .c2 { animation-duration: 34s; animation-direction: alternate-reverse; }
-  .c3 { animation-duration: 30s; }
-  @keyframes drift { to { transform: translateX(70px); } }
-
-  .bell { transform-origin: 1258px 170px; animation: ring 2.4s ease-in-out infinite; }
-  @keyframes ring { 0%, 40%, 100% { transform: rotate(0); } 10% { transform: rotate(16deg); } 25% { transform: rotate(-13deg); } }
-
-  .arm { transform-origin: 340px 430px; animation: dig 5.5s ease-in-out infinite; }
-  @keyframes dig { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-12deg); } 55%, 70% { transform: rotate(7deg); } }
-
-  .grave { transform-box: fill-box; transform-origin: 50% 100%; }
-  .tip1 { animation: tip 5.5s ease-in-out infinite; }
-  .tip2 { animation: tip 5.5s ease-in-out .5s infinite; }
-  @keyframes tip { 0%, 45% { transform: rotate(0); } 60%, 100% { transform: rotate(-22deg) translateY(5px); } }
-
-  .intro {
-    border-top: var(--line); margin: 0 calc(-1 * var(--frame));
-    padding: clamp(40px, 7vw, 96px) max(4vw, 18px) clamp(56px, 8vw, 110px);
-    text-align: center; display: flex; flex-direction: column; align-items: center;
+  .scene {
+    position: relative; min-height: 100svh; overflow: hidden; color: var(--ink);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto;
+    padding: 110px max(5vw, 20px) 40px; column-gap: 40px;
   }
-  h1 { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; }
-  .date {
-    font-size: clamp(72px, 16vw, 240px); line-height: .95; letter-spacing: -.02em;
-    animation: stamp .9s cubic-bezier(.2,.9,.25,1.3) both;
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo { transform: scale(1.06); animation: settle 3.2s cubic-bezier(.2,.7,.2,1) calc(.3s + var(--boot)) both; }
+  @keyframes settle { to { transform: scale(1); } }
+  .lines { background: var(--khaki); animation: unveil 1.6s ease calc(1s + var(--boot)) both; }
+  @keyframes unveil { to { opacity: 0; visibility: hidden; } }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(34, 31, 27, .55) 72%, rgba(34, 31, 27, .92)); }
+
+  .head, .stats, .low { position: relative; }
+  .head .label { margin: 0 0 6px; }
+  h1 {
+    --c: var(--ink);
+    font: 900 clamp(64px, 12vw, 230px)/1 var(--zh); letter-spacing: .04em; white-space: nowrap;
+    animation: rise 1.4s cubic-bezier(.2,.7,.2,1) calc(1.3s + var(--boot)) both;
   }
-  @keyframes stamp { from { transform: scale(1.25); opacity: 0; } }
-  .sub { font: 900 clamp(28px, 4.4vw, 56px)/1.2 var(--zh); margin-top: 14px; }
-  .lede { margin-inline: auto; }
-  .go {
-    display: inline-flex; gap: 10px; align-items: center; margin-top: 12px; min-height: 48px;
-    padding: 0 24px; border-radius: 999px; border: var(--line);
-    background: var(--plum); color: var(--sand); text-decoration: none; font-weight: 700;
-    transition: background .25s, transform .25s;
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); letter-spacing: .2em; } }
+
+  .stats { display: flex; gap: clamp(24px, 4vw, 60px); align-self: start; padding-top: 22px; animation: rise 1.4s cubic-bezier(.2,.7,.2,1) calc(1.6s + var(--boot)) both; }
+  .stats p { margin: 0; display: flex; align-items: baseline; gap: 6px; }
+  .stats b { font-size: clamp(44px, 5vw, 72px); line-height: 1; font-weight: 400; }
+  .stats > div > .label { display: block; margin-top: 4px; }
+
+  .low {
+    grid-column: 1 / -1; grid-row: 3; color: var(--khaki);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px 40px;
   }
-  .go:hover { background: var(--rust); color: var(--cream); transform: translateY(-2px); }
-  .go i { font-style: normal; animation: bob 1.6s ease-in-out infinite; }
-  @keyframes bob { 50% { transform: translateY(4px); } }
+  .date { margin: 0; display: flex; flex-direction: column; font: 500 clamp(28px, 3.6vw, 52px)/1.12 var(--zh); color: #e6dac4; }
+  .date .num { font-size: clamp(40px, 5vw, 76px); letter-spacing: .02em; }
+  .ring { color: #e6dac4; }
+  .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 48px; margin: 0; }
+  .meta div { display: flex; gap: 10px; align-items: center; }
+  .meta dd { margin: 0; }
+  .meta .cr { margin-left: auto; opacity: .7; }
+  .meta .cr a { text-decoration: none; }
+  .meta .chip { background: #e6dac4; color: var(--ink); letter-spacing: .12em; }
+
+  /* 序章：直條線山坡，中間開一個小窗看照片 */
+  .intro { padding-inline: 0; text-align: center; }
+  .kicker { justify-content: center; }
+  .land { position: relative; max-width: 1500px; margin: 0 auto; }
+  .hill { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .window {
+    position: absolute; left: 50%; top: 50%; width: min(34%, 420px); margin: 0;
+    transform: translate(-50%, -54%); padding: 8px; background: var(--khaki);
+  }
+  .window img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .window figcaption { margin-top: 6px; text-align: left; }
+  .window a, .land .cr { text-decoration: none; }
+  .land .cr { position: absolute; right: max(5vw, 20px); bottom: 10px; color: var(--khaki); opacity: .8; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 80px); text-align: left; margin-top: clamp(48px, 6vw, 80px); padding-inline: max(5vw, 20px); }
+  .cols .lede { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.9; }
+
+  @media (max-width: 760px) {
+    .scene { grid-template-columns: 1fr; }
+    h1 { font-size: 20vw; }
+    .stats { grid-row: 2; }
+    .low { grid-template-columns: 1fr; }
+    .ring { width: 108px; }
+    .meta .cr { margin-left: 0; }
+    .window { width: 56%; }
+    .land .cr { position: static; display: block; color: inherit; margin-top: 8px; }
+    .cols { grid-template-columns: 1fr; }
+  }
 </style>

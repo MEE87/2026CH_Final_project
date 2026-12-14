@@ -1,32 +1,59 @@
 ---
 import { sources } from '../data/sources';
+import { pics } from '../data/images';
+const list = Object.values(pics);
 ---
-<section id="sources" class="band">
+<section id="sources" class="band dark">
   <div class="wrap">
+    <p class="kicker label">references</p>
     <h2 class="giant">資料來源</h2>
     <div class="disc">
       <b>資料說明：</b>內容整理至2026年12月14日。吳鳳銅像倒下的日期，多數資料記為1988年12月31日，少數記為1989年初；「原住民族」入憲，本頁依原民會相關資料記為1997年第四次修憲；東埔族人抬棺北上的日期各資料不一，故未列出。
     </div>
-    <ol>
+    <ol class="refs">
       {sources.map(([t, href]) => <li><a href={href} target="_blank" rel="noopener">{t}</a></li>)}
+    </ol>
+
+    <h3 id="images" class="sub">圖片來源</h3>
+    <p class="note">演示用。網路圖片皆取自維基共享資源（Wikimedia Commons），依原授權條款使用；頁面上的版本經過調色，並轉成直條線網（改作）。CC BY-SA 授權圖片的改作版本同樣以 CC BY-SA 釋出。標示「自製」者為本專題以程式繪製，不取材自任何照片。版面風格參考 <a href="https://sondaven.com/en" target="_blank" rel="noopener">sondaven.com</a>。</p>
+    <ol class="pics">
+      {list.map((p) => (
+        <li id={`pic-${p.id}`}>
+          <b>{p.caption}</b>
+          <span>
+            {p.url ? <a href={p.url} target="_blank" rel="noopener">{p.title}</a> : p.title}
+            {' '}／{p.author}／<span class="lic">{p.license}</span>
+          </span>
+        </li>
+      ))}
     </ol>
   </div>
 </section>
 <footer>
   <div class="wrap">
     <span>大學國文期末作業：文學轉譯計畫。以東埔挖墳事件為起點，整理臺灣原住民族正名運動。</span>
-    <a href="#hero">回到頁首 ↑</a>
+    <a href="#hero" class="label">back to top ↑</a>
   </div>
 </footer>
 
 <style>
-  #sources { background: var(--plum); color: var(--cream); }
-  .giant { color: var(--sand); }
-  .disc { background: var(--brown); border-radius: 16px; padding: 18px 22px; font-size: 15px; margin: 28px 0 32px; max-width: 860px; }
-  ol { columns: 2 340px; column-gap: 40px; padding-left: 1.4em; font-size: 15px; color: var(--sand); margin: 0; }
+  #sources { background: var(--deep); }
+  .disc { border-left: 1px solid var(--khaki); padding: 4px 0 4px 20px; font-size: 14.5px; margin: 32px 0 40px; max-width: 860px; color: var(--pale); }
+  ol { padding-left: 1.6em; font-size: 14.5px; margin: 0; }
+  .refs { columns: 2 340px; column-gap: 48px; }
   li { break-inside: avoid; margin-bottom: 10px; }
-  li a { color: var(--cream); text-decoration-color: var(--rust); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-  li a:hover { color: var(--sand); }
-  footer { background: var(--plum); color: var(--sand); border-top: 2px solid var(--brown); padding: 26px max(4vw, 18px) 56px; font-size: 14px; }
+  li::marker { font: 500 13px var(--serif); color: var(--mid); }
+  a { color: var(--pale); text-decoration-color: rgba(168, 148, 116, .5); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:hover { color: #e6dac4; text-decoration-color: currentColor; }
+  .sub { font: 600 clamp(28px, 3vw, 40px)/1.2 var(--zh); margin: clamp(64px, 8vw, 110px) 0 18px; padding-top: 28px; border-top: var(--hair); }
+  .note { font-size: 14.5px; max-width: 54em; color: var(--pale); }
+  .pics { columns: 2 340px; column-gap: 48px; margin-top: 24px; }
+  .pics li { scroll-margin-top: 100px; }
+  .pics li:target { background: rgba(168, 148, 116, .14); outline: 6px solid rgba(168, 148, 116, .14); }
+  .pics b { display: block; font-weight: 600; color: #e6dac4; }
+  .pics span { color: var(--pale); }
+  .lic { font: 700 10px var(--wide); letter-spacing: .1em; }
+  footer { background: var(--deep); color: var(--khaki); border-top: var(--hair); padding: 28px max(5vw, 20px) 64px; font-size: 13.5px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
 </style>

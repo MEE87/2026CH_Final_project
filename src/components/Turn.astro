@@ -1,18 +1,21 @@
 ---
+// 三個數字，排成 sondaven.com 首屏「UP TO 10% / EXPECTED ANNUAL RETURN」那種小標＋大數字。
 const facts = [
-  { n: 1987, text: '原住民族運動史上街頭運動最多的一年：東埔挖墳、華西街救援雛妓遊行、為湯英伸請命，都在這一年。' },
-  { n: 1994, text: '8月1日，憲法增修條文把「山胞」改為「原住民」。這一天後來成為原住民族日。' },
-  { n: 17, text: '到2026年，政府認定的原住民族從9族增加到17族，還有8個平埔族群在等審議。' },
+  { n: 1987, pre: 'year', label: '街頭運動最多的一年', text: '原住民族運動史上街頭運動最多的一年：東埔挖墳、華西街救援雛妓遊行、為湯英伸請命，都在這一年。' },
+  { n: 1994, pre: 'aug. 1', label: '「山胞」改為「原住民」', text: '8月1日，憲法增修條文把「山胞」改為「原住民」。這一天後來成為原住民族日。' },
+  { n: 17, pre: 'up to', label: '政府認定的原住民族', text: '到2026年，政府認定的原住民族從9族增加到17族，還有8個平埔族群在等審議。' },
 ];
 ---
 <section id="turn" class="band">
   <div class="wrap">
+    <p class="kicker label">turning point</p>
     <h2 class="giant rv">東埔之後第七年，<br />「山胞」從憲法裡消失了。</h2>
     <div class="grid">
       {facts.map((f) => (
         <div class="fact rv">
-          <b class="num" data-count={f.n}>{f.n}</b>
-          <p>{f.text}</p>
+          <p class="top"><span class="label">{f.pre}</span><b class="num" data-count={f.n}>{f.n}</b></p>
+          <p class="label zh">{f.label}</p>
+          <p class="text">{f.text}</p>
         </div>
       ))}
     </div>
@@ -20,10 +23,12 @@ const facts = [
 </section>
 
 <style>
-  .giant { font-size: clamp(36px, 6vw, 88px); }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(32px, 5vw, 56px); }
-  .fact { border: var(--line); border-radius: var(--radius); padding: 22px 24px; background: var(--cream); }
-  .fact b { display: block; font-size: clamp(56px, 7vw, 96px); line-height: 1; color: var(--rust); font-weight: 400; }
-  .fact p { margin: 14px 0 0; }
+  .giant { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px); }
+  .fact { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .top { display: flex; align-items: baseline; gap: 10px; margin: 0; }
+  .top b { font-size: clamp(64px, 7.4vw, 112px); line-height: 1; font-weight: 400; }
+  .fact .label.zh { margin: 6px 0 18px; }
+  .text { margin: 0; color: #3b352f; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
 </style>

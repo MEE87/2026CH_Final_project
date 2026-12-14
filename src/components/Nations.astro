@@ -2,27 +2,23 @@
 import { nations, jumpYears } from '../data/nations';
 const start = 1994;
 const initial = nations.filter((n) => n.year >= 0 && n.year <= start).length;
-// 背景的「體育場」同心圓，參考 daveholloway.uk 的球場線稿。
-const rings = [0, 1, 2, 3, 4, 5, 6];
-const spokes = Array.from({ length: 24 }, (_, i) => (i / 24) * Math.PI * 2);
+import { img } from '../lib/img';
+import { pics } from '../data/images';
 ---
 <section id="nations" class="band">
-  <svg class="field" viewBox="-600 -300 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="spin">
-      {spokes.map((a) => <line x1="0" y1="0" x2={Math.cos(a) * 900} y2={Math.sin(a) * 600} />)}
-    </g>
-    {rings.map((k) => <rect x={-120 - k * 70} y={-50 - k * 38} width={240 + k * 140} height={100 + k * 76} rx={50 + k * 38} />)}
-  </svg>
+  <img class="field" src={img('tags-lines.png')} alt="" loading="lazy" />
 
   <div class="wrap inner">
+    <p class="kicker label">chapter three — nations</p>
     <div class="top">
       <div class="rv">
         <h2 class="giant">從「九族」<br />到十七族</h2>
         <p class="lede">很多人在課本上學到「臺灣有九族」。那是日治時期人類學者的分類，後來被政府沿用。各族一個個爭取，才讓自己的名字從別族底下獨立出來。</p>
       </div>
-      <div class="dial rv">
+      <div class="dial dark rv">
+        <span class="label">recognised nations · 政府認定</span>
         <div class="big"><span class="num" id="na-count">{initial}</span><small>族</small></div>
-        <label for="na-year" class="yr">年份 <b class="num" id="na-year-label">{start}</b></label>
+        <label for="na-year" class="yr label zh">年份 <b class="num" id="na-year-label">{start}</b></label>
         <input type="range" id="na-year" min={start} max="2026" step="1" value={start} />
         <div class="jumps" id="na-jumps">
           {jumpYears.map((y) => <button data-y={y}>{y}</button>)}
@@ -37,61 +33,57 @@ const spokes = Array.from({ length: 24 }, (_, i) => (i / 24) * Math.PI * 2);
         </li>
       ))}
     </ul>
-    <p class="legend">沙色吊牌：該年已獲中央政府認定。晃動的吊牌：該年剛獲認定。深色虛線吊牌：已依《平埔原住民族群身分法》提出民族核定申請，審議中（至2026年12月）。洪雅族目前尚未提出申請。</p>
+    <p class="legend">深色吊牌：該年已獲中央政府認定。晃動、淺色的吊牌：該年剛獲認定。直條紋虛線吊牌：已依《平埔原住民族群身分法》提出民族核定申請，審議中（至2026年12月）。洪雅族目前尚未提出申請。<br />背景：<a href="#pic-tags">{pics.tags.caption} [{Object.keys(pics).indexOf('tags') + 1}]</a></p>
   </div>
 </section>
 
 <style>
-  #nations { position: relative; background: var(--rust); color: var(--cream); overflow: hidden; }
-  .field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .field line, .field rect { fill: none; stroke: var(--plum); stroke-width: 1.5; opacity: .35; }
-  .spin { animation: spin 120s linear infinite; transform-origin: 0 0; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+#nations { position: relative; overflow: hidden; }
+  .field { position: absolute; right: -6%; top: 0; width: 62%; opacity: .4; pointer-events: none; mask-image: linear-gradient(180deg, #000 30%, transparent 80%); }
   .inner { position: relative; }
-  .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(24px, 5vw, 72px); align-items: end; }
-  .giant { margin-bottom: 24px; font-size: clamp(44px, 6.4vw, 96px); }
-  .dial {
-    background: var(--plum); color: var(--cream); border-radius: var(--radius); padding: 24px 26px;
-    border: var(--line);
-  }
-  .big { display: flex; align-items: baseline; gap: 10px; }
-  .big .num { font-size: clamp(110px, 15vw, 200px); line-height: .9; color: var(--sand); }
-  .big small { font: 900 28px var(--zh); }
-  .yr { display: block; margin-top: 18px; font-weight: 700; }
-  .yr b { font-size: 30px; font-weight: 400; margin-left: 8px; }
-  input[type=range] { width: 100%; height: 44px; accent-color: var(--rust); }
+  .top { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: end; }
+  .giant { margin-bottom: 26px; }
+  .dial { padding: 28px 30px; }
+  .dial > .label { opacity: .6; }
+  .big { display: flex; align-items: baseline; gap: 12px; }
+  .big .num { font-size: clamp(120px, 15vw, 220px); line-height: .9; font-weight: 400; }
+  .big small { font: 500 26px var(--zh); }
+  .yr { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; }
+  .yr b { font-size: 30px; font-weight: 500; letter-spacing: 0; }
+  input[type=range] { width: 100%; height: 36px; accent-color: var(--khaki); }
   .jumps { display: flex; flex-wrap: wrap; gap: 6px; }
   .jumps button {
-    min-height: 40px; padding: 0 12px; border-radius: 8px; border: 2px solid var(--brown);
-    background: none; color: var(--sand); font: 800 18px var(--cond);
+    min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(168, 148, 116, .5);
+    background: none; color: var(--khaki); font: 500 16px var(--serif);
   }
-  .jumps button:hover, .jumps button.on { background: var(--sand); color: var(--plum); border-color: var(--sand); }
+  .jumps button:hover, .jumps button.on { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
 
   .rack {
-    list-style: none; padding: 0; margin: clamp(40px, 6vw, 64px) 0 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 12px;
+    list-style: none; padding: 0; margin: clamp(48px, 7vw, 88px) 0 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px 12px;
   }
-  .hang { position: relative; padding-top: 30px; }
-  .hang::before { content: ""; position: absolute; top: 0; left: -7px; right: -7px; height: 6px; border-radius: 3px; background: var(--plum); }
-  .hang::after { content: ""; position: absolute; top: 6px; left: 50%; width: 2px; height: 26px; background: var(--plum); }
+  .hang { position: relative; padding-top: 26px; }
+  .hang::before { content: ""; position: absolute; top: 0; left: -6px; right: -6px; height: 1px; background: var(--ink); }
+  .hang::after { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 26px; background: var(--ink); }
   .tag {
-    position: relative; border-radius: 12px; padding: 16px 14px 12px; min-height: 84px;
-    border: 2px dashed var(--cream); color: var(--cream);
-    transform-origin: 50% -24px; transition: background .4s, color .4s, border-color .4s;
+    position: relative; padding: 16px 14px 12px; min-height: 92px; text-align: center;
+    border: 1px dashed rgba(44, 40, 36, .5); color: var(--mid);
+    transform-origin: 50% -22px; transition: background .5s, color .5s, border-color .5s;
   }
   .tag::before {
-    content: ""; position: absolute; top: 6px; left: 50%; width: 10px; height: 10px; margin-left: -4px;
-    border-radius: 50%; background: var(--rust); box-shadow: inset 0 0 0 2px var(--plum);
+    content: ""; position: absolute; top: 6px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px;
+    border-radius: 50%; border: 1px solid currentColor;
   }
-  .tag b { display: block; font: 900 18px/1.3 var(--zh); margin-top: 4px; }
-  .tag span { font-size: 13px; }
-  .on .tag { background: var(--sand); color: var(--plum); border: 2px solid var(--plum); }
-  .wait .tag { background: var(--plum); color: var(--sand); border: 2px dashed var(--sand); }
-  .new .tag { animation: swing 1.4s ease-out; box-shadow: 0 0 0 4px var(--cream); }
+  .tag b { display: block; font: 600 18px/1.35 var(--zh); margin-top: 6px; letter-spacing: .04em; }
+  .tag span { font: 400 12px var(--sans); letter-spacing: .06em; }
+  .on .tag { background: var(--ink); color: var(--khaki); border: 1px solid var(--ink); }
+  .wait .tag { color: var(--ink); background: repeating-linear-gradient(90deg, rgba(44, 40, 36, .14) 0 1.5px, transparent 1.5px 4px); }
+  .new .tag { animation: swing 1.4s ease-out; background: #e6dac4; color: var(--ink); }
   .hang:hover .tag { animation: swing 1.2s ease-out; }
   @keyframes swing { 0% { transform: rotate(0); } 15% { transform: rotate(9deg); } 35% { transform: rotate(-7deg); } 55% { transform: rotate(4deg); } 75% { transform: rotate(-2deg); } 100% { transform: rotate(0); } }
-  .legend { font-size: 15px; margin-top: 22px; max-width: 60em; }
-  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+  .legend { font-size: 14px; margin-top: 26px; max-width: 60em; color: #3b352f; }
+  .legend a { text-decoration: none; }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } .field { width: 100%; } }
 </style>
 
 <script>

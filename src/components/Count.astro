@@ -1,0 +1,188 @@
+---
+// 如果原住民只有100個人：把114年底的戶籍人口縮成100個小人，滑過就看各族人數。
+// 第二個分頁是實際人數長條圖（直條紋），第三個是 110→114 年的成長率。
+import { pop, total, facts, hundred } from '../data/population';
+const people = hundred();
+const fmt = (n: number) => n.toLocaleString('en-US');
+const figs = people.flatMap((p, g) => Array.from({ length: p.n }, () => ({ name: p.name, g })));
+const max = Math.max(...pop.map((p) => p.y114));
+const grow = pop.map((p) => ({ ...p, pct: ((p.y114 - p.y110) / p.y110) * 100 }));
+const gmax = Math.max(...grow.map((p) => Math.abs(p.pct)));
+const tiny = people.filter((p) => p.n === 0).map((p) => p.name);
+---
+<section id="count" class="band dark">
+  <div class="wrap">
+    <p class="kicker label">chapter — census 2025</p>
+    <div class="head">
+      <h2 class="giant rv">如果原住民<br />只有<span class="num big" data-count="100">100</span>個人</h2>
+      <div class="rv">
+        <p class="lede">2025年底，戶籍登記為原住民的有 <b class="num">{fmt(total.y114)}</b> 人。把他們縮成100個人，每一個小人代表大約6,300人。把滑鼠移到小人身上，或點下面的族名。</p>
+        <div class="tabs" role="tablist" aria-label="切換圖表">
+          <button role="tab" aria-selected="true" data-v="people" class="pill">100個人</button>
+          <button role="tab" aria-selected="false" data-v="bars" class="pill ghost">實際人數</button>
+          <button role="tab" aria-selected="false" data-v="grow" class="pill ghost">五年成長</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" data-view="people">
+      <div class="crowd" id="crowd">
+        {figs.map((f, i) => (
+          <i class={`p p${f.g % 3}`} data-n={f.name} style={`--d:${i * 12}ms`} aria-hidden="true"><b></b><span></span></i>
+        ))}
+      </div>
+      <div class="readout" aria-live="polite">
+        <span class="label">hover · 滑過</span>
+        <b id="ct-name">阿美族</b>
+        <p><span class="num" id="ct-of">{people[0].n}</span> / 100 個人　·　實際 <span class="num" id="ct-real">{fmt(pop[0].y114)}</span> 人</p>
+      </div>
+      <ul class="legend" id="ct-legend">
+        {pop.map((p, k) => (
+          <li><button data-n={p.name} data-of={people[k].n} data-real={p.y114}>{p.name}<small class="num">{people[k].n}</small></button></li>
+        ))}
+      </ul>
+      <p class="tiny">{tiny.join('、')}，各自都不到1個人。人數很少，卻都有自己的名字；而且這幾族，都是2001年之後才從別族底下獨立出來、正名成功的。</p>
+    </div>
+
+    <div class="view" data-view="bars" hidden>
+      <ol class="bars">
+        {pop.map((p) => (
+          <li><span class="nm">{p.name}</span><span class="bar"><i style={`--w:${(p.y114 / max) * 100}%`}></i></span><b class="num">{fmt(p.y114)}</b></li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="view" data-view="grow" hidden>
+      <p class="note label zh">2021年底 → 2025年底，各族人口增減</p>
+      <ol class="bars grow">
+        {grow.map((p) => (
+          <li class:list={{ neg: p.pct < 0 }}><span class="nm">{p.name}</span><span class="bar"><i style={`--w:${(Math.abs(p.pct) / gmax) * 100}%`}></i></span><b class="num">{p.pct > 0 ? '+' : ''}{p.pct.toFixed(1)}%</b></li>
+        ))}
+      </ol>
+      <p class="tiny">人口最少的卡那卡那富族，五年成長最快。「尚未申報族別」是唯一在減少的一欄：越來越多人在戶籍上寫下自己是哪一族。</p>
+    </div>
+
+    <div class="stats">
+      <div class="rv"><span class="label">share</span><b class="num">{facts.share}%</b><p>原住民占全國人口</p></div>
+      <div class="rv"><span class="label">median age</span><b class="num">{facts.medianIndig}<small> / {facts.medianAll}</small></b><p>原住民年齡中位數／全體國民（歲）</p></div>
+      <div class="rv"><span class="label">taitung</span><b class="num">{facts.taitung}%</b><p>臺東縣每100人，就有38人是原住民</p></div>
+      <div class="rv"><span class="label">nantou · bunun</span><b class="num" data-count={facts.nantouBunun} data-comma>{fmt(facts.nantouBunun)}</b><p>設籍南投縣的布農族人，東埔就在這裡</p></div>
+    </div>
+    <p class="src label zh">資料：內政部統計處〈115年第8週內政統計通報〉，戶籍資料至2025年底。西拉雅族2026年才核定為第17族，不在此統計內。</p>
+  </div>
+</section>
+
+<style>
+  .head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 100px); align-items: end; }
+  .big { font-size: 1.25em; margin: 0 .08em; font-weight: 400; }
+  .lede b { font-size: 1.2em; font-weight: 500; color: #e6dac4; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+  .view { margin-top: clamp(40px, 5vw, 64px); }
+  .view[hidden] { display: none; }
+  .crowd { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 14px 6px; }
+  .p { position: relative; display: grid; justify-items: center; gap: 3px; cursor: pointer; transition: opacity .3s, transform .3s; animation: pin .5s var(--d) both cubic-bezier(.2,.8,.2,1.2); }
+  @keyframes pin { from { opacity: 0; transform: translateY(14px); } }
+  .p b { width: 42%; aspect-ratio: 1; border-radius: 50%; }
+  .p span { width: 70%; aspect-ratio: 1 / 1.6; border-radius: 40% 40% 4px 4px; }
+  .p0 b, .p0 span { background: var(--khaki); }
+  .p1 b, .p1 span { background: repeating-linear-gradient(90deg, var(--khaki) 0 2px, transparent 2px 4px); outline: 1px solid var(--khaki); outline-offset: -1px; }
+  .p2 b, .p2 span { background: var(--mid); }
+  .crowd.focus .p { opacity: .16; }
+  .crowd.focus .p.on { opacity: 1; transform: translateY(-6px); }
+
+  .readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin-top: 34px; padding-top: 18px; border-top: var(--hair); }
+  .readout .label { opacity: .6; }
+  .readout b { font: 600 clamp(28px, 3vw, 40px)/1.2 var(--zh); color: #e6dac4; }
+  .readout p { margin: 0; }
+  .readout .num { font-size: 22px; }
+  .legend { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .legend button {
+    min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(168, 148, 116, .4);
+    background: none; color: var(--khaki); font: 500 13px var(--sans); letter-spacing: .06em;
+  }
+  .legend button small { margin-left: 6px; font-size: 13px; opacity: .7; }
+  .legend button:hover, .legend button.on { background: var(--khaki); color: var(--ink); }
+  .tiny { margin-top: 22px; font-size: 14.5px; color: var(--pale); max-width: 48em; }
+
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .bars li { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 14px; align-items: center; }
+  .nm { font: 500 14px var(--sans); letter-spacing: .06em; text-align: right; }
+  .bar { height: 22px; }
+  .bar i {
+    display: block; height: 100%; width: var(--w); min-width: 2px;
+    background: repeating-linear-gradient(90deg, var(--khaki) 0 2px, transparent 2px 4px);
+    transform-origin: left; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .bars b { font-size: 18px; font-weight: 500; }
+  .bars li:hover .bar i { background: var(--khaki); }
+  .bars li:hover .nm, .bars li:hover b { color: #e6dac4; }
+  .neg .bar i { background: repeating-linear-gradient(90deg, var(--mid) 0 2px, transparent 2px 4px); }
+  .note { margin: 0 0 16px; opacity: .7; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(64px, 8vw, 110px); }
+  .stats div { border-top: var(--hair); padding-top: 16px; }
+  .stats .label { opacity: .6; }
+  .stats b { display: block; font-size: clamp(44px, 5vw, 72px); line-height: 1.1; font-weight: 400; color: #e6dac4; margin-top: 6px; }
+  .stats small { font-size: .45em; opacity: .7; }
+  .stats p { margin: 8px 0 0; font-size: 14.5px; color: var(--pale); }
+  .src { margin-top: 34px; opacity: .55; }
+
+  @media (max-width: 860px) {
+    .head { grid-template-columns: 1fr; }
+    .crowd { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bars li { grid-template-columns: 96px minmax(0, 1fr) 70px; gap: 8px; }
+    .nm { font-size: 12px; }
+    .bars b { font-size: 15px; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('count')!;
+  const crowd = document.getElementById('crowd')!;
+  const figs = [...crowd.querySelectorAll<HTMLElement>('.p')];
+  const btns = [...root.querySelectorAll<HTMLButtonElement>('#ct-legend button')];
+  const nameEl = document.getElementById('ct-name')!;
+  const ofEl = document.getElementById('ct-of')!;
+  const realEl = document.getElementById('ct-real')!;
+  let locked: string | null = null;
+
+  const show = (n: string | null) => {
+    crowd.classList.toggle('focus', !!n);
+    figs.forEach((f) => f.classList.toggle('on', f.dataset.n === n));
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.n === n));
+    const b = btns.find((x) => x.dataset.n === n);
+    if (b) {
+      nameEl.textContent = n!;
+      ofEl.textContent = b.dataset.of!;
+      realEl.textContent = Number(b.dataset.real).toLocaleString('en-US');
+    }
+  };
+  crowd.addEventListener('pointerover', (e) => {
+    const f = (e.target as HTMLElement).closest<HTMLElement>('.p');
+    if (f) show(f.dataset.n!);
+  });
+  crowd.addEventListener('pointerleave', () => show(locked));
+  crowd.addEventListener('click', (e) => {
+    const f = (e.target as HTMLElement).closest<HTMLElement>('.p');
+    if (f) { locked = locked === f.dataset.n ? null : f.dataset.n!; show(locked ?? f.dataset.n!); }
+  });
+  btns.forEach((b) => b.addEventListener('click', () => {
+    locked = locked === b.dataset.n ? null : b.dataset.n!;
+    show(locked);
+  }));
+
+  // 分頁
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+  const views = [...root.querySelectorAll<HTMLElement>('.view')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.classList.toggle('ghost', !on);
+    });
+    views.forEach((v) => (v.hidden = v.dataset.view !== t.dataset.v));
+  }));
+</script>

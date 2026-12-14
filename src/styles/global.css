@@ -1,47 +1,112 @@
-/* 配色：深梅、可可、赭紅、沙。整站在淺色、深色模式下都用同一組顏色。 */
+/* 配色與字型參考 sondaven.com：卡其、深褐黑、中褐；寬體小型大寫標籤配古典襯線大字。 */
 :root {
   color-scheme: light;
-  --plum: #2e1b28;
-  --brown: #4f3532;
-  --rust: #b5452c;
-  --sand: #dbc4a2;
-  --cream: #f3e6d3;      /* 沙色的淺階，給深色底上的內文 */
-  --line: 2px solid var(--plum);
-  --frame: 10px;
-  --radius: 20px;
-  --display: "Gasoek One", "Noto Sans TC", sans-serif;          /* 數字、拉丁巨字 */
-  --cond: "Alumni Sans", "Noto Sans TC", sans-serif;            /* 窄長字 */
-  --zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --ink: #2c2824;        /* 深褐黑：深色段落底、淺色段落字 */
+  --deep: #221f1b;       /* 更深一階，給資料來源與頁尾 */
+  --khaki: #a89474;      /* 卡其：淺色段落底、深色段落字 */
+  --mid: #675c4a;        /* 中褐：次要文字、細線 */
+  --pale: #cdbd9f;       /* 卡其的淺階：深底上的內文 */
+  --hair: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  --serif: "Cormorant Garamond", "Noto Serif TC", serif;   /* 拉丁字與數字 */
+  --zh: "Noto Serif TC", "Songti TC", "PMingLiU", serif;    /* 中文標題與內文 */
+  --wide: "Syncopate", "Noto Sans TC", sans-serif;          /* 寬體小標籤 */
+  --sans: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
+/* 有載入畫面時，首屏動畫延後到載入畫面離開之後 */
+:root { --boot: 0s; }
+:root.with-loader { --boot: 1.9s; }
+
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body {
   margin: 0;
-  background: var(--sand);
-  color: var(--plum);
-  font: 17px/1.75 var(--zh);
+  background: var(--khaki);
+  color: var(--ink);
+  font: 400 16.5px/1.95 var(--zh);
+  font-variant-numeric: lining-nums;
   overflow-x: clip;
-  padding: 0 var(--frame) var(--frame);
+  -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { margin: 0; line-height: 1.1; }
+h1, h2, h3 { margin: 0; line-height: 1.15; font-weight: 600; }
 p { margin: 0 0 1em; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
-img, svg { max-width: 100%; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+img, svg { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+::selection { background: var(--ink); color: var(--khaki); }
 
-.band { padding: clamp(56px, 8vw, 120px) max(4vw, 18px); border-top: var(--line); }
-.wrap { max-width: 1240px; margin: 0 auto; }
-.giant { font: 900 clamp(48px, 9vw, 132px)/1 var(--zh); letter-spacing: -0.02em; }
-.lede { font-size: clamp(17px, 1.5vw, 19px); max-width: 40em; }
-.num { font-family: var(--display); font-weight: 400; }
+.band { padding: clamp(72px, 10vw, 150px) max(5vw, 20px); position: relative; }
+.dark { background: var(--ink); color: var(--khaki); }
+.wrap { max-width: 1280px; margin: 0 auto; }
+
+/* 寬體小標籤：sondaven 的 KTF Metro Blueline 用 Syncopate 代替 */
+.label {
+  font: 700 10.5px/1.6 var(--wide); letter-spacing: .16em; text-transform: uppercase;
+}
+.label.zh { font: 500 12.5px/1.6 var(--sans); letter-spacing: .32em; }
+/* 標籤反白小方塊，像 sondaven 頁首下方的 YAREMCHE */
+.chip { background: var(--ink); color: var(--khaki); padding: 1px 6px; }
+.dark .chip { background: var(--khaki); color: var(--ink); }
+
+/* 段落開頭的「● ● ● PROLOGUE ● ● ●」 */
+.kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; color: var(--mid); }
+.dark .kicker { color: var(--khaki); opacity: .75; }
+.kicker::before, .kicker::after { content: "• • •"; letter-spacing: .3em; font-size: 9px; }
+
+/* 大標：古典襯線，字距略寬 */
+.giant { font: 600 clamp(40px, 6.2vw, 92px)/1.12 var(--zh); letter-spacing: .02em; }
+.lede { font-size: clamp(16px, 1.3vw, 18px); max-width: 36em; }
+.num { font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums; }
+
+/* 直條紋字：sondaven 標誌那種被直線切開的巨字 */
+.stripe {
+  --c: var(--ink);
+  color: transparent;
+  background: repeating-linear-gradient(90deg, var(--c) 0 2.2px, transparent 2.2px 3.6px);
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* 圓形描邊按鈕（sondaven 的 INVEST IN SON DAVEN） */
+.ring {
+  display: grid; place-items: center; text-align: center; width: 132px; aspect-ratio: 1;
+  border: 1px solid currentColor; border-radius: 50%; text-decoration: none; background: none;
+  font: 700 10px/1.6 var(--wide); letter-spacing: .14em; text-transform: uppercase; padding: 18px;
+  transition: background .35s, color .35s, transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.ring:hover { background: var(--khaki); color: var(--ink); transform: rotate(-8deg); }
+.dark .ring:hover, .ring.on-dark:hover { background: var(--khaki); color: var(--ink); }
+
+/* 膠囊按鈕（sondaven 的 CONSULTATION） */
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 18px;
+  border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--khaki);
+  font: 500 14px/1 var(--sans); letter-spacing: .12em; text-decoration: none;
+  transition: background .25s, color .25s;
+}
+.pill:hover { background: transparent; color: var(--ink); }
+.pill.ghost { background: transparent; color: inherit; border-color: currentColor; }
+.pill.ghost:hover { background: var(--ink); color: var(--khaki); }
+.dark .pill { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
+.dark .pill:hover { background: transparent; color: var(--khaki); }
+.dark .pill.ghost { background: transparent; color: var(--khaki); }
+.dark .pill.ghost:hover { background: var(--khaki); color: var(--ink); }
+.pill:disabled { opacity: .3; cursor: default; }
+
+/* 圓形箭頭（sondaven 輪播的 ‹ ›） */
+.arrow {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; background: none;
+  display: grid; place-items: center; font: 300 18px/1 var(--serif); transition: background .25s, color .25s;
+}
+.arrow:hover { background: var(--ink); color: var(--khaki); border-color: var(--ink); }
+.dark .arrow:hover { background: var(--khaki); color: var(--ink); border-color: var(--khaki); }
 
 /* 進場動畫：只有在 JS 跑起來後才會先藏起來，沒有 JS 時內容照常顯示 */
-.rv { transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
-.rv.pre { opacity: 0; transform: translateY(32px); }
+.rv { transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1), filter 1s ease; }
+.rv.pre { opacity: 0; transform: translateY(28px); filter: blur(4px); }
 
-/* 動畫開關（右下角的膠囊按鈕）與系統的減少動態設定 */
+/* 動畫開關與系統的減少動態設定 */
 :root.still *, :root.still *::before, :root.still *::after { animation-play-state: paused !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

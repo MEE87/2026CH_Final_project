@@ -4,14 +4,17 @@ const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const paused = () => reduce || root.classList.contains('still');
 
+/** data-comma 的數字加上千分位 */
+const fmt = (el: Element, n: number) => ((el as HTMLElement).dataset.comma !== undefined ? n.toLocaleString('en-US') : String(n));
+
 /** 把數字從 from 滾到 to */
 export function countTo(el: Element, from: number, to: number, ms = 1200) {
-  if (paused() || from === to) { el.textContent = String(to); return; }
+  if (paused() || from === to) { el.textContent = fmt(el, to); return; }
   const t0 = performance.now();
   const step = (t: number) => {
     const k = Math.min(1, (t - t0) / ms);
     const e = 1 - (1 - k) ** 3;
-    el.textContent = String(Math.round(from + (to - from) * e));
+    el.textContent = fmt(el, Math.round(from + (to - from) * e));
     if (k < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -30,6 +33,12 @@ const revealer = new IntersectionObserver((entries) => {
     });
   }
 }, { rootMargin: '0px 0px -8% 0px' });
+
+// 圖框捲進畫面：線稿換成照片
+const duos = new IntersectionObserver((entries) => {
+  for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); duos.unobserve(en.target); }
+}, { rootMargin: '0px 0px -25% 0px' });
+document.querySelectorAll('.duo').forEach((el) => duos.observe(el));
 
 if (!reduce) {
   const vh = innerHeight;
