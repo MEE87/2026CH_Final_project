@@ -1,6 +1,6 @@
 ---
 // 互動直條線畫布：把一張灰階小圖畫成直條線，線會被滑鼠推開、平常也會像風吹過一樣微微擺動。
-// 沒有 JS 或開啟「減少動態」時，顯示原本的靜態直條線圖。
+// 沒有 JS 時顯示原本的靜態直條線圖；開啟「減少動態」或關掉頁面動畫時，畫布照樣畫出來，但線條不擺動、也不跟著滑鼠彎。
 import { img } from '../lib/img';
 interface Props { gray: string; fallback: string; alt?: string; color?: 'ink' | 'khaki'; invert?: boolean; pitch?: number; ratio?: string; class?: string }
 const { gray, fallback, alt = '', color = 'ink', invert = false, pitch = 8, ratio = '16 / 9', class: cls } = Astro.props;

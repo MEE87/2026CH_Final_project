@@ -1,7 +1,9 @@
 """把照片轉成 sondaven.com 那種「直條線網」的雙色圖，並產生自製插圖。
 
 用法：python tools/halftone.py <下載好的原圖資料夾>
-原圖檔名見下方 JOBS；輸出到 public/img/。
+原圖是 src/data/images.ts 列出的維基共享資源檔案，下載後依下方 JOBS 的註解改名成 00.jpg、01.jpg…；
+hillside（山坡墓地）與 tags（吊牌）兩張是程式自己畫的，不需要原圖。
+輸出到 public/img/：<名稱>.jpg（調色照片）、<名稱>-lines.png（直條線網）、hillside-gray.png 與 clouds-gray.png（互動畫布用）。
 """
 import sys
 from pathlib import Path
